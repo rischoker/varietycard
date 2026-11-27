@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variety Card — Caribbean English</title>
+<meta name="description" content="Variety Card: Caribbean English — presented by Leonardo Perez Espinosa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+:root{--teal:#0B4F4C;--teal2:#0E7C74;--sand:#FBF6EC;--sand2:#F1E6D0;--yellow:#F5C518;--coral:#D9542B;--ink:#173634;--soft:#3F5B59;}
+section{padding:128px 128px 160px;background:var(--sand);color:var(--ink);font-family:'Nunito Sans',Arial,sans-serif;display:flex;flex-direction:column;}
+section.dark{background:var(--teal);color:var(--sand);}
+.display{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;}
+.eyebrow{font-size:24px;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal2);font-weight:800;margin:0 0 12px 0;}
+.dark .eyebrow{color:var(--yellow);}
+h2{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:72px;line-height:1.05;color:var(--teal);margin:0 0 40px 0;}
+h3{font-size:32px;font-weight:800;color:var(--teal);margin:0 0 8px 0;}
+p{font-size:28px;line-height:1.4;margin:0;color:var(--soft);}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--teal2);font-weight:700;letter-spacing:0.08em;margin:0;}
+.foot .hl{color:var(--coral);}
+.card{background:#FFFDF8;border:3px solid var(--teal);border-radius:20px;padding:28px 32px;}
+.card.fill{background:var(--teal);border-color:var(--teal);}
+.card.fill h3{color:var(--yellow);}
+.card.fill p{color:#E8F1EF;}
+.cols{display:flex;gap:40px;}
+.col{flex:1;display:flex;flex-direction:column;gap:24px;}
+/* cover */
+.cover-title{font-family:'Bowlby One',Impact,sans-serif;font-size:150px;line-height:0.98;color:var(--yellow);margin:0;text-shadow:6px 6px 0 #062F2D;}
+.cover-sub{font-size:32px;color:var(--sand);font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin:32px 0 0 0;}
+.tag{display:inline-block;background:var(--coral);color:#FFF8EE;font-weight:800;font-size:24px;letter-spacing:0.12em;padding:10px 20px;border-radius:999px;margin:0 0 32px 0;}
+.members{position:absolute;left:128px;bottom:96px;width:900px;font-size:28px;color:#D7E8E5;margin:0;}
+.members b{color:var(--yellow);}
+.wave{position:absolute;right:0;top:0;width:760px;height:1080px;}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:28px;}
+th{background:var(--teal);color:var(--sand);text-align:left;padding:16px 24px;font-size:24px;letter-spacing:0.08em;text-transform:uppercase;}
+td{padding:16px 24px;border-bottom:2px solid var(--sand2);color:var(--ink);background:#FFFDF8;}
+td.w{font-weight:800;color:var(--teal);}
+/* features rows */
+.row{display:flex;border:3px solid var(--teal);border-radius:20px;overflow:hidden;background:#FFFDF8;}
+.row + .row{margin-top:24px;}
+.row .lab{width:340px;background:var(--teal);color:var(--yellow);font-size:30px;font-weight:800;padding:28px 32px;display:flex;align-items:center;}
+.row .txt{flex:1;padding:24px 32px;}
+/* examples */
+.ex{background:#FFFDF8;border-left:12px solid var(--yellow);border-radius:12px;padding:24px 32px;}
+.ex .say{font-size:36px;font-weight:800;color:var(--teal);font-style:italic;margin:0 0 6px 0;}
+.ex .mean{font-size:28px;color:var(--soft);}
+.slot{border:3px dashed var(--teal2);border-radius:20px;padding:32px;display:flex;flex-direction:column;justify-content:center;background:#FFFDF8;}
+/* fun facts */
+.big{font-family:'Bowlby One',Impact,sans-serif;font-size:64px;color:var(--coral);line-height:1;margin:0 0 12px 0;}
+.why{margin-top:32px;background:var(--yellow);border-radius:20px;padding:28px 36px;}
+.why p{color:#2A2205;}
+.why h3{color:#2A2205;}
+/* sources */
+ol.src{margin:0;padding-left:44px;font-size:28px;line-height:1.35;color:var(--ink);}
+ol.src li{margin-bottom:18px;}
+ol.src a{color:var(--teal2);}
+/* listen */
+.vid{width:405px;height:720px;object-fit:cover;border-radius:24px;border:6px solid var(--teal);}
+.clips{display:flex;gap:24px;}
+.clip{flex:1;}
+.clip a{font-size:28px;font-weight:800;color:var(--teal2);}
+.answer{font-family:'Bowlby One',Impact,sans-serif;font-size:40px;color:var(--coral);margin:12px 0 0 0;}
+.tiles{display:flex;gap:32px;align-items:flex-end;}
+.tile{display:flex;flex-direction:column;}
+.tile img{border-radius:20px;border:5px solid var(--teal);object-fit:cover;}
+.tile .tall{width:256px;height:455px;}
+.tile .wide{width:600px;height:338px;}
+.tile h3{margin:14px 0 0 0;}
+.tile .answer{margin:4px 0 0 0;}
+.tile .card{width:420px;}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.gal img{width:404px;height:280px;object-fit:cover;border-radius:16px;}
+.isl{display:flex;gap:32px;}
+.isl-card img{object-fit:cover;border-radius:20px;border:5px solid var(--teal);background:var(--sand2);}
+.isl-card h3{margin:16px 0 4px 0;}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;transition:opacity .4s;}
+@keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+.r1{animation:rise .6s ease-out both;}
+.r2{animation:rise .6s ease-out .15s both;}
+.r3{animation:rise .6s ease-out .3s both;}
+.r4{animation:rise .6s ease-out .45s both;}
+
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#062F2D;overflow:hidden;}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;}
+#stage>section.active{display:flex;animation:slideIn .55s cubic-bezier(.2,.7,.2,1) both;}
+#stage>section.active.back{animation-name:slideBack;}
+@keyframes slideIn{from{opacity:0;transform:translateX(60px);}to{opacity:1;transform:none;}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-60px);}to{opacity:1;transform:none;}}
+aside.notes{display:none;}
+body.show-notes #stage>section.active aside.notes{display:block;position:absolute;left:0;right:0;bottom:0;padding:24px 128px;background:rgba(6,47,45,.92);color:#FBF6EC;font:24px/1.4 'Nunito Sans',Arial,sans-serif;z-index:50;}
+#cover img{animation:kenburns 14s ease-out both;}
+@keyframes kenburns{from{transform:scale(1.08);}to{transform:scale(1);}}
+.gal img{cursor:zoom-in;transition:transform .3s, box-shadow .3s;}
+.gal img:hover{transform:scale(1.04);box-shadow:0 12px 30px rgba(0,0,0,.25);}
+.isl-card img{transition:transform .4s;}
+.isl-card img:hover{transform:scale(1.03);}
+video.clip-video{background:#0B4F4C;border-radius:20px;border:5px solid #0B4F4C;object-fit:cover;}
+video.tall{width:256px;height:455px;} video.wide{width:600px;height:338px;}
+.fragment{opacity:0;transform:translateY(12px);transition:opacity .45s, transform .45s;}
+.fragment.visible{opacity:1;transform:none;}
+#bar{position:fixed;left:0;top:0;height:6px;background:#F5C518;width:0;transition:width .4s;z-index:20;}
+#ui{position:fixed;right:20px;bottom:16px;display:flex;gap:8px;align-items:center;z-index:20;opacity:.25;transition:opacity .3s;font:600 15px 'Nunito Sans',Arial,sans-serif;color:#FBF6EC;}
+#ui:hover{opacity:1;}
+#ui button{background:#0E7C74;color:#FBF6EC;border:0;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;}
+#ui button:hover{background:#D9542B;}
+#lightbox{position:fixed;inset:0;background:rgba(6,47,45,.94);display:none;align-items:center;justify-content:center;z-index:60;cursor:zoom-out;}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:92vw;max-height:84vh;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+#lightbox p{position:absolute;bottom:4vh;left:0;right:0;text-align:center;color:#FBF6EC;font:600 20px 'Nunito Sans',Arial,sans-serif;}
+.gal{display:flex !important;flex-direction:column;gap:16px;margin:0 -128px;}
+.marquee{overflow:hidden;width:1920px;}
+.marquee .track{display:flex;gap:16px;width:max-content;animation:scrollX 45s linear infinite;}
+.marquee.rev .track{animation-direction:reverse;animation-duration:55s;}
+.marquee:hover .track{animation-play-state:paused;}
+.marquee img{width:404px;height:280px;object-fit:cover;border-radius:16px;flex:none;}
+@keyframes scrollX{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker{position:absolute;left:0;bottom:150px;width:1920px;overflow:hidden;background:#0B4F4C;padding:18px 0;transform:rotate(-1.5deg);}
+.ticker .track{display:flex;gap:36px;align-items:center;width:max-content;animation:scrollX 30s linear infinite;}
+.ticker span{font-family:'Bowlby One',Impact,sans-serif;font-size:52px;color:#F5C518;white-space:nowrap;}
+.ticker b{color:#D9542B;font-size:36px;}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;}
+.b1{width:520px;height:520px;background:#0E7C74;left:-120px;top:-140px;animation:floatA 12s ease-in-out infinite alternate;}
+.b2{width:420px;height:420px;background:#D9542B;left:620px;bottom:-160px;animation:floatB 15s ease-in-out infinite alternate;}
+@keyframes floatA{to{transform:translate(160px,120px) scale(1.15);}}
+@keyframes floatB{to{transform:translate(-140px,-90px) scale(.9);}}
+#cover .cover-title{background:linear-gradient(90deg,#F5C518,#FFE27A,#F5C518);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite;text-shadow:none;filter:drop-shadow(6px 6px 0 #062F2D);}
+@keyframes shine{to{background-position:200% 0;}}
+#help{position:fixed;left:20px;bottom:16px;z-index:20;color:#BFD8D5;font:14px 'Nunito Sans',Arial,sans-serif;opacity:.6;}
+
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<audio id="music" src="assets/music.mp3" loop preload="none"></audio>
+<div id="viewport"><div id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<div class="blob b1"></div><div class="blob b2"></div><img class="r1 parallax" src="assets/cover-dress.jpg" alt="Woman in a colourful Curaçao-print dress with a gold flower earring" style="position:absolute; top:0; left:1220px; width:700px; height:1080px; object-fit:cover; border-left:16px solid #F5C518;">
+<p class="tag r1" style="align-self:flex-start;">NOT AMERICAN · NOT BRITISH</p>
+<p class="eyebrow r1">Variety Card</p>
+<h1 class="cover-title r2">Caribbean<br>English</h1>
+<p class="cover-sub r3">The English of the islands next door</p>
+<p style="box-sizing:border-box; position:absolute; top:952px; left:128px; width:900px; font-family:'Nunito Sans', Arial, sans-serif; font-size:28px; line-height:1.4; color:#d7e8e5; opacity:1"><span style="color:#f5c518"><b>Presented by;</b></span><b> </b><span style="color:#fffdf8"><b>Leonardo Perez Espinosa</b></span></p>
+<aside class="notes">This is a model Variety Card. Students follow the same seven parts for their own variety: community, words, features, examples, more, and sources.</aside>
+</section>
+
+<section id="community">
+<p class="eyebrow">Variety Card · 1</p>
+<h2>Country / Community</h2>
+<div class="cols">
+<div class="col">
+<div class="card r1"><h3>Where is it spoken?</h3><p>Jamaica, Trinidad &amp; Tobago, Barbados, the Bahamas, Guyana, Belize and other islands. In the Dutch Caribbean too: Saba, Sint Eustatius and Sint Maarten.</p></div>
+<div class="card r2"><h3>Who speaks it?</h3><p>Millions of people. Many also speak an English-based Creole (like Jamaican Patois or Bajan) and switch between the two every day.</p></div>
+</div>
+<div class="col">
+<div class="card r3"><h3>A bit of history</h3><p>British settlers arrived in the 1600s. English mixed with West African languages brought by enslaved people. Public schools from 1833 helped create a local standard.</p></div>
+<div class="card fill r4"><h3>Close to Curaçao</h3><p>English is an official language of Curaçao and Sint Maarten. On Saba and Sint Eustatius, over 80% of people say English is their main language.</p></div>
+</div>
+</div>
+<p class="foot">VARIETY CARD · <span class="hl">CARIBBEAN ENGLISH</span></p>
+<aside class="notes">Ask: which of these islands have you heard of? Point out that Curaçao’s neighbours in the Dutch Caribbean speak English as a first language.</aside>
+</section>
+
+<section id="gallery">
+<p class="eyebrow">Variety Card · Curaçao</p>
+<h2 style="margin:0 0 12px 0;">Curaçao in Colour</h2>
+<p style="margin:0 0 24px 0;">Street art in Willemstad: Papiamentu, English, Dutch and Spanish live together on the same walls.</p>
+<div class="gal"><div class="marquee "><div class="track"><img src="assets/mural-1.jpg" alt="Toucan mural on the Curaçao Suites building"><img src="assets/mural-2.jpg" alt="Mural of a woman in a headwrap with the word kultura"><img src="assets/mural-3.jpg" alt="Mural of a child holding an iguana among palm leaves"><img src="assets/mural-4.jpg" alt="Red and pink flower mural on a long wall"><img src="assets/mural-1.jpg" alt="Toucan mural on the Curaçao Suites building"><img src="assets/mural-2.jpg" alt="Mural of a woman in a headwrap with the word kultura"><img src="assets/mural-3.jpg" alt="Mural of a child holding an iguana among palm leaves"><img src="assets/mural-4.jpg" alt="Red and pink flower mural on a long wall"></div></div><div class="marquee rev"><div class="track"><img src="assets/mural-5.jpg" alt="Bird and red flowers mural beside yellow colonial buildings"><img src="assets/mural-6.jpg" alt="Green wall with a sculpted trupial bird in flight"><img src="assets/mural-7.jpg" alt="Green iguana relief mural behind café tables"><img src="assets/mural-8.jpg" alt="Mosaic stairs with the Curaçao flag and the words Kòrsou and Curaçao"><img src="assets/mural-5.jpg" alt="Bird and red flowers mural beside yellow colonial buildings"><img src="assets/mural-6.jpg" alt="Green wall with a sculpted trupial bird in flight"><img src="assets/mural-7.jpg" alt="Green iguana relief mural behind café tables"><img src="assets/mural-8.jpg" alt="Mosaic stairs with the Curaçao flag and the words Kòrsou and Curaçao"></div></div></div>
+<p class="foot">VARIETY CARD · <span class="hl">CARIBBEAN ENGLISH</span></p>
+<aside class="notes">Point out the mosaic stairs: “Kòrsou” (Papiamentu) and “Curaçao” on the same steps. Ask: which languages can you see or imagine on these walls?</aside>
+</section>
+
+<section id="islands">
+<p class="eyebrow">Variety Card · Around the Caribbean</p>
+<h2 style="margin:0 0 32px 0;">Where Caribbean English Lives</h2>
+<div class="isl">
+<div class="isl-card r1"><img src="assets/jamaica.jpg" alt="Old painted bus under two palm trees by the sea in Jamaica" style="width:520px; height:440px;"><h3>Jamaica</h3><p>Reggae, Usain Bolt and Patois</p></div>
+<div class="isl-card r2"><img src="assets/tobago.jpg" alt="Sunset over the jetty at Pigeon Point, Tobago" style="width:520px; height:440px;"><h3>Trinidad &amp; Tobago</h3><p>Carnival, soca and “liming”</p></div>
+<div class="isl-card r3"><img src="assets/barbados.jpg" alt="Wooden boardwalk and yellow building by the harbour in Bridgetown, Barbados" style="width:520px; height:440px;"><h3>Barbados</h3><p>Rihanna and the Bajan accent</p></div>
+</div>
+<p class="foot">VARIETY CARD · <span class="hl">CARIBBEAN ENGLISH</span></p>
+<aside class="notes">Jamaica: a classic beach-side bus. Tobago: Pigeon Point at sunset (photo: Kendra Seignoret). Barbados: the boardwalk in Bridgetown.</aside>
+</section>
+
+<section id="words">
+<p class="eyebrow">Variety Card · 2</p>
+<h2>Distinctive Words</h2>
+<table class="r1">
+<tr><th>Word</th><th>Meaning</th><th>American / British equivalent</th></tr>
+<tr><td class="w">to lime / liming</td><td>to relax with friends</td><td>to hang out / chill</td></tr>
+<tr><td class="w">fete</td><td>a big party, often with music</td><td>party</td></tr>
+<tr><td class="w">all you · wunna · unu</td><td>you (more than one person)</td><td>you all / you guys</td></tr>
+<tr><td class="w">bacchanal</td><td>wild fun, or a lot of drama</td><td>party / scandal</td></tr>
+<tr><td class="w">jump-up</td><td>dancing in the street at Carnival</td><td>street party</td></tr>
+</table>
+<div class="ticker"><div class="track"><span>lime</span><b>✦</b><span>fete</span><b>✦</b><span>all you</span><b>✦</b><span>wunna</span><b>✦</b><span>unu</span><b>✦</b><span>bacchanal</span><b>✦</b><span>jump-up</span><b>✦</b><span>leh we go</span><b>✦</b><span>wha’ happenin’?</span><b>✦</b><span>tink</span><b>✦</b><span>dem</span><b>✦</b><span>lime</span><b>✦</b><span>fete</span><b>✦</b><span>all you</span><b>✦</b><span>wunna</span><b>✦</b><span>unu</span><b>✦</b><span>bacchanal</span><b>✦</b><span>jump-up</span><b>✦</b><span>leh we go</span><b>✦</b><span>wha’ happenin’?</span><b>✦</b><span>tink</span><b>✦</b><span>dem</span><b>✦</b></div></div>
+<p class="foot">VARIETY CARD · <span class="hl">CARIBBEAN ENGLISH</span></p>
+<aside class="notes">“Lime” is typical of Trinidad, “wunna” of Barbados and “unu” of Jamaica. Words change from island to island.</aside>
+</section>
+
+<section id="features">
+<p class="eyebrow">Variety Card · 3</p>
+<h2>Distinctive Features</h2>
+<div class="row r1"><div class="lab">Pronunciation</div><div class="txt"><p><b>“th” becomes “t” or “d”:</b> think → <i>tink</i>, this → <i>dis</i>. Some islands drop the “r” (Jamaica); others keep it (Barbados, Guyana).</p></div></div>
+<div class="row r2"><div class="lab">Grammar</div><div class="txt"><p><b>“does” for habits:</b> <i>She does work in town</i> = She usually works in town. <b>“it have”</b> = there is: <i>It have plenty people here.</i></p></div></div>
+<div class="row r3"><div class="lab">Expressions &amp; Slang</div><div class="txt"><p><i>Leh we go!</i> = Let’s go! · <i>Wha’ happenin’?</i> = What’s up? · A “sing-song” intonation, especially in Trinidad and the Bahamas.</p></div></div>
+<p class="foot">VARIETY CARD · <span class="hl">CARIBBEAN ENGLISH</span></p>
+<aside class="notes">Model the “th” sound: tink / think, dis / this. Habitual “does” and “it have” are typical of Trinidad and Guyana.</aside>
+</section>
+
+<section id="examples">
+<p class="eyebrow">Variety Card · 4</p>
+<h2>Examples</h2>
+<div class="cols">
+<div class="col" style="flex:1.35;">
+<div class="ex r1"><p class="say">“It have a fete tonight. All you coming?”</p><p class="mean">→ There’s a party tonight. Are you all coming?</p></div>
+<div class="ex r2"><p class="say">“Leh we go lime by de beach.”</p><p class="mean">→ Let’s go hang out at the beach.</p></div>
+<div class="ex r3"><p class="say">“Wherr dah boi?” (Barbados)</p><p class="mean">→ Where is that boy?</p></div>
+</div>
+<div class="col">
+<div class="card fill r2"><h3>Famous speakers</h3><p>Rihanna (Barbados) · Usain Bolt (Jamaica) · Nicki Minaj (born in Trinidad) · Derek Walcott, Nobel Prize poet (St Lucia)</p></div>
+<div class="slot r3"><h3>[Insert video or song here]</h3><p>e.g. an interview with Usain Bolt, or a soca song from Trinidad’s Carnival</p></div>
+</div>
+</div>
+<p class="foot">VARIETY CARD · <span class="hl">CARIBBEAN ENGLISH</span></p>
+<aside class="notes">Play a 30-second clip and ask students to catch one “th → t/d” sound or one word from the list.</aside>
+</section>
+
+<section id="listen">
+<p class="eyebrow">Variety Card · Listen</p>
+<h2 style="margin:0 0 16px 0;">Listen &amp; Guess the Island</h2>
+<p style="margin:0 0 24px 0;">Clip 1 is from Curaçao. Listen to clips 2–4: where is each speaker from?</p>
+<div class="tiles">
+<div class="tile r1"><video class="tall clip-video" src="assets/clip1-curacao.mp4" poster="assets/clip1-curacao.jpg" preload="metadata" playsinline controls aria-label="Clip 1: a waitress in Curaçao shows the four languages people speak there"></video><h3>Clip 1</h3><p class="answer">Curaçao</p></div>
+<div class="tile r2"><video class="tall clip-video" src="assets/clip2-jamaica.mp4" poster="assets/clip2-jamaica.jpg" preload="metadata" playsinline controls aria-label="Clip 2: a young man speaking about his language"></video><h3>Clip 2</h3><p class="answer fragment">Jamaica</p></div>
+<div class="tile r3"><video class="wide clip-video" src="assets/clip3-trinidad.mp4" poster="assets/clip3-trinidad.jpg" preload="metadata" playsinline controls aria-label="Clip 3: a chef explains ingredients for a traditional dish"></video><h3>Clip 3</h3><p class="answer fragment">Trinidad</p></div>
+<div class="tile r4"><div class="card"><h3>Audio only</h3><p><a target="_blank" rel="noopener" href="https://dialectsarchive.com/barbados-1">Listen →</a></p></div><h3>Clip 4</h3><p class="answer fragment">Barbados</p></div>
+</div>
+<p class="foot">VARIETY CARD · <span class="hl">CARIBBEAN ENGLISH</span></p>
+<aside class="notes">Click each video to play it with sound. Each further click reveals one answer (Jamaica, Trinidad, Barbados). Clip 2: Wikitongues, “Tajaun speaking Jamaican Creole English” (CC BY-NC 4.0). Clip 3: Culinary Institute of America, Trinidadian callaloo. Clip 4: IDEA, Barbados 1 (audio, opens in the browser).</aside>
+</section>
+
+<section id="more">
+<p class="eyebrow">Variety Card · 5</p>
+<h2>And More</h2>
+<div class="cols">
+<div class="card col r1" style="gap:0;"><p class="big">1996</p><p>The <b>Dictionary of Caribbean English Usage</b> by Richard Allsopp was published: the reference book for this variety.</p></div>
+<div class="card col r2" style="gap:0;"><p class="big">80%+</p><p>On Saba and Sint Eustatius, Dutch islands near Curaçao, more than 80% of people use English as their main language.</p></div>
+<div class="card col r3" style="gap:0;"><p class="big">en-029</p><p>Caribbean English even has its own computer language code, like “en-US” for the United States.</p></div>
+</div>
+<div class="why r4"><h3>Why we picked this variety</h3><p>It’s the English of Curaçao’s neighbours, and we hear it in music, sports and on social media.</p></div>
+<p class="foot">VARIETY CARD · <span class="hl">CARIBBEAN ENGLISH</span></p>
+<aside class="notes">Students’ fun facts should come from their sources, not from memory.</aside>
+</section>
+
+<section id="sources" class="dark">
+<p class="eyebrow">Variety Card · 6</p>
+<h2 style="color:#F5C518;">Sources</h2>
+<ol class="src r1" style="color:#FBF6EC;">
+<li>Wikipedia, “Caribbean English” · <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Caribbean_English" style="color:#F5C518;">en.wikipedia.org/wiki/Caribbean_English</a></li>
+<li>Wikipedia, “Trinidadian and Tobagonian English” · <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Trinidadian_and_Tobagonian_English" style="color:#F5C518;">en.wikipedia.org/wiki/Trinidadian_and_Tobagonian_English</a></li>
+<li>CBS (Statistics Netherlands), “Population of the Dutch Caribbean has grown over fifteen years”, 2025 · <a target="_blank" rel="noopener" href="https://www.cbs.nl/en-gb/background/2025/47/population-of-the-dutch-caribbean-has-grown-over-fifteen-years" style="color:#F5C518;">cbs.nl</a></li>
+<li>CBS, “The Caribbean Netherlands in numbers 2022” · <a target="_blank" rel="noopener" href="https://longreads.cbs.nl/the-caribbean-netherlands-in-numbers-2022/what-percentage-of-the-population-speaks-dutch" style="color:#F5C518;">longreads.cbs.nl</a></li>
+<li>Hackert, S. “Standards of English in the Caribbean” · University of Munich (PDF)</li>
+<li>Allsopp, R. (1996). <i>Dictionary of Caribbean English Usage</i>. Oxford University Press.</li>
+<li>Videos: Wikitongues, “Tajaun speaking Jamaican Creole English” (CC BY-NC 4.0) · Culinary Institute of America, “Trinidad’s Callaloo” · IDEA, “Barbados 1” · INTERNATIONAL ZOE, Curaçao short</li>
+</ol>
+<aside class="notes">Require at least three sources, one of them not Wikipedia.</aside>
+</section>
+
+</div></div>
+<div id="lightbox"><img alt=""><p></p></div>
+<div id="help">→ / click: next · ← back · F fullscreen · M music · N notes</div>
+<div id="ui"><button id="bPrev" aria-label="Previous">←</button><span id="count"></span><button id="bNext" aria-label="Next">→</button><button id="bMusic">♪ Music off</button><button id="bSfx">FX on</button><button id="bNotes">Notes</button><button id="bFs">Fullscreen</button></div>
+<script>
+
+const slides=[...document.querySelectorAll('#stage>section')];
+const stage=document.getElementById('stage');
+let cur=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+function frags(i){return [...slides[i].querySelectorAll('.fragment')];}
+var show=function(i,dir){
+  slides.forEach(v=>v.querySelectorAll('video').forEach(x=>x.pause()));
+  slides[cur].classList.remove('active','back');
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  const s=slides[cur];
+  void s.offsetWidth;
+  s.classList.add('active'); if(dir<0) s.classList.add('back');
+  frags(cur).forEach(f=>f.classList.toggle('visible',dir<0));
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  history.replaceState(null,'','#'+(cur+1));
+}
+var next=function(){const h=frags(cur).find(f=>!f.classList.contains('visible'));if(h){h.classList.add('visible');return;}if(cur<slides.length-1)show(cur+1,1);}
+function prev(){const v=frags(cur).filter(f=>f.classList.contains('visible'));if(v.length){v[v.length-1].classList.remove('visible');return;}if(cur>0)show(cur-1,-1);}
+addEventListener('keydown',e=>{
+  if(e.key==='m'||e.key==='M')return;
+  if(lb.classList.contains('open')){if(e.key==='Escape')closeLb();return;}
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home')show(0,1); else if(e.key==='End')show(slides.length-1,1);
+  else if(e.key==='f'||e.key==='F')toggleFs();
+  else if(e.key==='n'||e.key==='N')document.body.classList.toggle('show-notes');
+});
+document.getElementById('viewport').addEventListener('click',e=>{
+  if(e.target.closest('video,a,button,.gal img,#ui'))return;
+  next();
+});
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null;});
+function toggleFs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+document.getElementById('bPrev').onclick=prev;
+document.getElementById('bNext').onclick=next;
+document.getElementById('bFs').onclick=toggleFs;
+document.getElementById('bNotes').onclick=()=>document.body.classList.toggle('show-notes');
+const lb=document.getElementById('lightbox');
+document.querySelectorAll('.gal img').forEach(img=>img.addEventListener('click',e=>{e.stopPropagation();lb.querySelector('img').src=img.src;lb.querySelector('p').textContent=img.alt;lb.classList.add('open');}));
+function closeLb(){lb.classList.remove('open');}
+lb.onclick=closeLb;
+let ac=null,sfx=true;
+function actx(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();return ac;}
+function whoosh(){if(!sfx)return;const c=actx(),d=.35,b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,c.currentTime);f.frequency.exponentialRampToValueAtTime(2400,c.currentTime+d);const g=c.createGain();g.gain.value=.18;s.connect(f).connect(g).connect(c.destination);s.start();}
+function pop(){if(!sfx)return;const c=actx(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(880,c.currentTime);o.frequency.exponentialRampToValueAtTime(330,c.currentTime+.15);g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.2);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.22);}
+const _show=show,_next=next;
+show=function(i,dir){const ch=i!==cur;_show(i,dir);if(ch&&ac)whoosh();};
+next=function(){const h=frags(cur).find(f=>!f.classList.contains('visible'));if(h){h.classList.add('visible');pop();return;}if(cur<slides.length-1)show(cur+1,1);};
+document.getElementById('bNext').onclick=next;
+const music=document.getElementById('music'),bM=document.getElementById('bMusic');
+music.volume=.35;
+music.addEventListener('error',()=>{bM.style.display='none';});
+function toggleMusic(){if(music.paused){music.play();bM.textContent='♪ Music on';}else{music.pause();bM.textContent='♪ Music off';}}
+bM.onclick=toggleMusic;
+document.getElementById('bSfx').onclick=()=>{sfx=!sfx;document.getElementById('bSfx').textContent=sfx?'FX on':'FX off';};
+document.querySelectorAll('video').forEach(v=>{v.addEventListener('play',()=>{document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause();});music.volume=.04;});v.addEventListener('pause',()=>{music.volume=.35;});});
+addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M')toggleMusic();});
+addEventListener('pointerdown',()=>actx(),{once:true});
+const px=document.querySelector('#cover .parallax');
+addEventListener('mousemove',e=>{if(!px||!slides[0].classList.contains('active'))return;const dx=(e.clientX/innerWidth-.5)*-24,dy=(e.clientY/innerHeight-.5)*-16;px.style.translate=dx+'px '+dy+'px';});
+const start=parseInt(location.hash.slice(1))||1;
+show(start-1,1);
+
+</script>
+</body>
+</html>
