@@ -193,9 +193,17 @@ video.tall{width:256px;height:455px;} video.wide{width:600px;height:338px;}
 @keyframes goldGlow{50%{box-shadow:0 0 0 3px #FFE27A,0 0 60px rgba(255,214,90,1);}}
 .fm-badge{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;background:linear-gradient(135deg,#FFE27A,#F5C518 50%,#C9971C);color:#5A3A00;font-weight:800;font-size:24px;padding:8px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.3);animation:badgePop 1.6s ease-in-out infinite;}
 @keyframes badgePop{50%{transform:translateX(-50%) rotate(3deg) scale(1.08);}}
-.crush .h{position:absolute;font-style:normal;font-size:34px;animation:heartFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));}
+.fm-photo .h{position:absolute;font-style:normal;font-size:34px;animation:heartFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));}
 .h1{left:-22px;top:20px;}.h2{right:-24px;top:-14px;animation-delay:.4s !important;font-size:40px !important;}.h3{right:-26px;top:150px;animation-delay:.9s !important;}
 .h4{left:-28px;top:190px;animation-delay:1.3s !important;font-size:28px !important;}.h5{left:30px;top:-24px;animation-delay:1.7s !important;font-size:26px !important;}.h6{right:-14px;bottom:50px;animation-delay:2.1s !important;}
+
+.legend img{border:8px solid transparent;background:linear-gradient(#0B4F4C,#0B4F4C) padding-box,linear-gradient(135deg,#009B3A,#FED100,#000000,#FED100,#009B3A) border-box;box-shadow:0 0 0 3px #FED100,0 0 36px rgba(254,209,0,.6);animation:goldGlow 2.4s ease-in-out infinite;}
+.legend .fm-badge{background:linear-gradient(135deg,#FED100,#F5C518 50%,#009B3A);color:#0B2A12;}
+.diva img{border:8px solid transparent;background:linear-gradient(#0B4F4C,#0B4F4C) padding-box,linear-gradient(135deg,#FF7AC6,#C026D3,#FFD1F0,#E85D9B,#7C3AED) border-box;box-shadow:0 0 0 3px #FFB3E1,0 0 40px rgba(232,93,155,.75);animation:pinkGlow 2.4s ease-in-out infinite;}
+@keyframes pinkGlow{50%{box-shadow:0 0 0 3px #FFB3E1,0 0 64px rgba(255,122,198,1);}}
+.diva .fm-badge{background:linear-gradient(135deg,#FF7AC6,#E85D9B 50%,#7C3AED);color:#FFF5FB;}
+.master img{border:8px solid transparent;background:linear-gradient(#0B4F4C,#0B4F4C) padding-box,linear-gradient(135deg,#E6C98A,#8B5A2B,#F3E3B5,#A0522D,#D4AF37) border-box;box-shadow:0 0 0 3px #E6C98A,0 0 34px rgba(212,175,55,.55);animation:goldGlow 3s ease-in-out infinite;}
+.master .fm-badge{background:linear-gradient(135deg,#F3E3B5,#D4AF37 50%,#8B5A2B);color:#3A2410;font-family:Georgia,serif;font-style:italic;}
 @keyframes heartFloat{0%,100%{transform:translateY(0) scale(1) rotate(-8deg);}50%{transform:translateY(-14px) scale(1.18) rotate(8deg);}}
 .fm-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px;}
 .fm-nav button{width:44px;height:44px;border-radius:50%;border:0;background:#0E7C74;color:#FBF6EC;font-size:22px;cursor:pointer;}
@@ -298,9 +306,9 @@ video.tall{width:256px;height:455px;} video.wide{width:600px;height:338px;}
 <h3>Famous speakers</h3>
 <div class="fm-stage">
 <div class="fm-slide on"><div class="fm-photo crush"><img src="assets/famous/rihanna.jpg" alt="Rihanna"><span class="fm-badge">My crush 😍</span><i class="h h1">💛</i><i class="h h2">❤️</i><i class="h h3">💖</i><i class="h h4">💛</i><i class="h h5">❤️</i><i class="h h6">💕</i></div><div class="fm-txt"><b>Rihanna</b><span class="fm-pl">Barbados</span><p>Singer and businesswoman. In interviews you can hear her Bajan accent.</p></div></div>
-<div class="fm-slide"><div class="fm-photo"><img src="assets/famous/bolt.jpg" alt="Usain Bolt"></div><div class="fm-txt"><b>Usain Bolt</b><span class="fm-pl">Jamaica</span><p>The fastest man in history. He often speaks Jamaican Patois.</p></div></div>
-<div class="fm-slide"><div class="fm-photo"><img src="assets/famous/minaj.jpg" alt="Nicki Minaj"></div><div class="fm-txt"><b>Nicki Minaj</b><span class="fm-pl">Born in Trinidad</span><p>Rapper born in Port of Spain. She sometimes switches into a Trini accent.</p></div></div>
-<div class="fm-slide"><div class="fm-photo"><img src="assets/famous/walcott.jpg" alt="Derek Walcott"></div><div class="fm-txt"><b>Derek Walcott</b><span class="fm-pl">St Lucia</span><p>Poet and playwright. Nobel Prize in Literature, 1992.</p></div></div>
+<div class="fm-slide"><div class="fm-photo legend"><img src="assets/famous/bolt.jpg" alt="Usain Bolt"><span class="fm-badge">Legend 🏅</span><i class="h h1">🥇</i><i class="h h2">🥇</i><i class="h h3">🏅</i><i class="h h4">🥇</i><i class="h h5">⚡</i><i class="h h6">🥇</i></div><div class="fm-txt"><b>Usain Bolt</b><span class="fm-pl">Jamaica</span><p>The fastest man in history. He often speaks Jamaican Patois.</p></div></div>
+<div class="fm-slide"><div class="fm-photo diva"><img src="assets/famous/minaj.jpg" alt="Nicki Minaj"><span class="fm-badge">Diva 👑</span><i class="h h1">✨</i><i class="h h2">👑</i><i class="h h3">💖</i><i class="h h4">✨</i><i class="h h5">💜</i><i class="h h6">💎</i></div><div class="fm-txt"><b>Nicki Minaj</b><span class="fm-pl">Born in Trinidad</span><p>Rapper born in Port of Spain. She sometimes switches into a Trini accent.</p></div></div>
+<div class="fm-slide"><div class="fm-photo master"><img src="assets/famous/walcott.jpg" alt="Derek Walcott"><span class="fm-badge">Master ✒️</span><i class="h h1">📜</i><i class="h h2">🏆</i><i class="h h3">🌿</i><i class="h h4">📚</i><i class="h h5">🌿</i><i class="h h6">✒️</i></div><div class="fm-txt"><b>Derek Walcott</b><span class="fm-pl">St Lucia</span><p>Poet and playwright. Nobel Prize in Literature, 1992.</p></div></div>
 </div>
 <div class="fm-nav"><button class="fm-prev" aria-label="Previous">←</button><span class="fm-dots"></span><button class="fm-next" aria-label="Next">→</button></div>
 </div>
@@ -1021,7 +1029,7 @@ document.getElementById('bNext').onclick=next;
 (function(){const root=document.querySelector('.famous');if(!root)return;const sl=[...root.querySelectorAll('.fm-slide')],dots=root.querySelector('.fm-dots');let i=0,timer=null;
 sl.forEach((_,k)=>{const d=document.createElement('i');d.onclick=e=>{e.stopPropagation();go(k);};dots.appendChild(d);});
 function go(k){i=(k+sl.length)%sl.length;sl.forEach((s,j)=>s.classList.toggle('on',j===i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));restart();}
-function restart(){clearInterval(timer);timer=setInterval(()=>{if(document.getElementById('examples').classList.contains('active')&&!root.matches(':hover'))go(i+1);},3500);}
+function restart(){}
 root.querySelector('.fm-prev').onclick=e=>{e.stopPropagation();go(i-1);};root.querySelector('.fm-next').onclick=e=>{e.stopPropagation();go(i+1);};
 root.addEventListener('click',e=>e.stopPropagation());go(0);})();
 const start=parseInt(location.hash.slice(1))||1;
