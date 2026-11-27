@@ -7,7 +7,7 @@
 <meta name="description" content="Variety Card: Caribbean English — presented by Leonardo Perez Espinosa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito+Sans:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito+Sans:wght@400;700;800&family=Noto+Sans:wght@400;700;800&display=swap">
 <style>
 :root{--teal:#0B4F4C;--teal2:#0E7C74;--sand:#FBF6EC;--sand2:#F1E6D0;--yellow:#F5C518;--coral:#D9542B;--ink:#173634;--soft:#3F5B59;}
 section{padding:128px 128px 160px;background:var(--sand);color:var(--ink);font-family:'Nunito Sans',Arial,sans-serif;display:flex;flex-direction:column;}
@@ -133,6 +133,51 @@ video.tall{width:256px;height:455px;} video.wide{width:600px;height:338px;}
 @keyframes floatB{to{transform:translate(-140px,-90px) scale(.9);}}
 #cover .cover-title{background:linear-gradient(90deg,#F5C518,#FFE27A,#F5C518);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite;text-shadow:none;filter:drop-shadow(6px 6px 0 #062F2D);}
 @keyframes shine{to{background-position:200% 0;}}
+
+#lab{padding-bottom:90px;}
+.lab-grid{display:flex;gap:40px;}
+.lab-left{width:1004px;display:flex;flex-direction:column;flex:none;}
+.lab-right{flex:1;display:flex;flex-direction:column;gap:12px;}
+.lab-chips{display:flex;gap:10px;flex-wrap:wrap;}
+.lab-chips button{font:800 22px 'Nunito Sans',Arial,sans-serif;padding:10px 18px;border-radius:999px;border:3px solid var(--c);background:#FFFDF8;color:var(--c);cursor:pointer;transition:transform .15s;}
+.lab-chips button:hover{transform:translateY(-2px);}
+.lab-chips button.on{background:var(--c);color:#FFFDF8;}
+.lab-who{font-size:22px;font-weight:800;margin:10px 0 6px;}
+.lab-words{display:flex;flex-wrap:wrap;gap:4px 10px;min-height:150px;align-content:flex-start;}
+.lw{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:10px;transition:background .15s;}
+.lw b{font-size:28px;color:#0B4F4C;cursor:pointer;}
+.lw i{font-style:normal;font-family:'Noto Sans','Segoe UI','Arial Unicode MS',sans-serif;font-size:26px;color:#D9542B;}
+.lw i u{text-decoration:none;cursor:pointer;padding:0 2px;border-radius:5px;}
+.lw i u:hover{background:#F1E6D0;}
+.lw.now{background:rgba(245,197,24,.28);}
+.lw i u.now{background:#D9542B;color:#FFFDF8;}
+.lab-pitch{width:1000px;height:220px;background:#FFFDF8;border:3px solid #0B4F4C;border-radius:18px;margin-top:8px;}
+.lab-ctrl{display:flex;gap:12px;align-items:center;margin-top:12px;}
+.lab-ctrl button{font:800 22px 'Nunito Sans',Arial,sans-serif;padding:10px 20px;border-radius:14px;border:0;background:#0B4F4C;color:#FBF6EC;cursor:pointer;}
+.lab-ctrl button:hover,#lab.playing .lab-play{background:#D9542B;}
+.lab-tip{font-size:18px;color:#6B7B79;}
+.lab-notes{margin:12px 0 0;padding-left:28px;font-size:22px;line-height:1.35;color:#3F5B59;}
+#fonador-svg{background:#FFFDF8;border:3px solid #0B4F4C;border-radius:18px;padding:6px;}
+#fonador-info{background:#FFFDF8;border-radius:16px;padding:14px 18px;min-height:150px;font-size:20px;}
+.lab-ph{display:flex;gap:12px;align-items:baseline;margin-bottom:6px;}
+.lab-ph span{font-family:'Noto Sans','Segoe UI',sans-serif;font-size:34px;font-weight:800;color:#D9542B;}
+.lab-ph b{font-size:22px;color:#0B4F4C;}
+.lab-chip{display:inline-block;margin:0 8px 6px 0;padding:3px 10px;border-radius:8px;background:#F1E6D0;font-size:17px;}
+.lab-chip span{color:#6B7B79;}
+.lab-note,.lab-hint{font-size:18px;color:#3F5B59;margin:4px 0 0;line-height:1.35;}
+.lab-foot{position:absolute;left:128px;bottom:36px;width:1664px;font-size:16px;color:#7A8A88;margin:0;}
+#fz-air-oral,#fz-air-nasal{animation:fzAir .9s linear infinite;transition:opacity .25s;}
+@keyframes fzAir{to{stroke-dashoffset:-24;}}
+.fz-voiced #fz-fold-l{animation:fzFoldL .09s ease-in-out infinite alternate;}
+.fz-voiced #fz-fold-r{animation:fzFoldR .09s ease-in-out infinite alternate;}
+@keyframes fzFoldL{to{transform:translateX(-2.5px);}}
+@keyframes fzFoldR{to{transform:translateX(2.5px);}}
+.fz-fric{animation:fzFric .35s ease-in-out infinite alternate;}
+@keyframes fzFric{from{opacity:.25;}to{opacity:1;}}
+.fz-close{animation:fzClose .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+@keyframes fzClose{50%{transform:scale(1.35);}}
+.fz-trill #fz-mark{animation:fzTrill .07s linear infinite alternate;}
+@keyframes fzTrill{to{transform:translateY(2px);}}
 #help{position:fixed;left:20px;bottom:16px;z-index:20;color:#BFD8D5;font:14px 'Nunito Sans',Arial,sans-serif;opacity:.6;}
 
 </style>
@@ -244,6 +289,27 @@ video.tall{width:256px;height:455px;} video.wide{width:600px;height:338px;}
 </div>
 <p class="foot">VARIETY CARD · <span class="hl">CARIBBEAN ENGLISH</span></p>
 <aside class="notes">Click each video to play it with sound. Each further click reveals one answer (Jamaica, Trinidad, Barbados). Clip 2: Wikitongues, “Tajaun speaking Jamaican Creole English” (CC BY-NC 4.0). Clip 3: Culinary Institute of America, Trinidadian callaloo. Clip 4: IDEA, Barbados 1 (audio, opens in the browser).</aside>
+</section>
+
+<section id="lab">
+<p class="eyebrow">Variety Card · Phonetics Lab</p>
+<h2 style="margin:0 0 20px 0;">Phonetics Lab</h2>
+<div class="lab-grid">
+<div class="lab-left">
+<div class="lab-chips"></div>
+<p class="lab-who"></p>
+<div class="lab-words"></div>
+<canvas class="lab-pitch" width="1000" height="220" aria-label="Intonation line of the phrase"></canvas>
+<div class="lab-ctrl"><button class="lab-play">▶ Play</button><button class="lab-slow">🐢 Slow</button><button id="fonador-walk">Step through the sounds</button><span class="lab-tip">Click a word to hear it · click a symbol to see it</span></div>
+<ul class="lab-notes"></ul>
+</div>
+<div class="lab-right">
+<div id="fonador-svg"></div>
+<div id="fonador-info"></div>
+</div>
+</div>
+<p class="lab-foot">Transcripts: ElevenLabs Scribe. IPA: approximate, based on typical features — check it by listening. The intonation line is in semitones around each speaker’s average pitch.</p>
+<aside class="notes">Pick a phrase, press Play and follow the words, the IPA, the intonation line and the vocal tract. Use Slow to hear details like th-stopping ([də] for “the”) or the tapped r in Curaçao.</aside>
 </section>
 
 <section id="more">
@@ -410,12 +476,433 @@ const FX={
    draw(s,t){const f=t>1.5?Math.max(0,1-(t-1.5)/.5):1;for(const p of s.p){p.y+=p.v/60;const a=f*(.5+.5*Math.sin(t*12+p.tw));g.fillStyle=`rgba(255,226,122,${a})`;g.beginPath();g.moveTo(p.x,p.y-p.s*3);g.lineTo(p.x+p.s,p.y);g.lineTo(p.x,p.y+p.s*3);g.lineTo(p.x-p.s,p.y);g.fill();}}},
 };
 window.sectionFx=function(id){
-  const fx=FX[id];if(!fx)return;
+  const fx=FX[id]||(id==='lab'?FX.features:null);if(!fx)return;
   size();const st=fx.init();const t0=performance.now();cv.style.display='block';const me={};run=me;
   (function loop(now){if(run!==me)return;const t=(now-t0)/1000;g.clearRect(0,0,W,H);fx.draw(st,t);
     if(t<fx.dur)requestAnimationFrame(loop);else{g.clearRect(0,0,W,H);cv.style.display='none';run=null;}})(t0);
 };
 window.stopSectionFx=function(){run=null;g.clearRect(0,0,W||0,H||0);cv.style.display='none';};
+})();
+
+window.LAB_SAMPLES = [{"id": "cur1", "place": "Curaçao", "who": "Curaçao speaker (Papiamentu, Dutch, English, Spanish)", "color": "#0E7C74", "audio": "assets/lab/cur1.mp3", "dur": 4.2, "hop": 0.01, "median": 271, "pitch": [null, null, null, null, null, null, -0.96, -0.87, -0.95, null, null, null, null, null, null, null, null, null, null, null, 0.13, 0.13, 0.12, 0.14, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1.95, 1.92, 1.82, 1.7, 1.66, null, 1.98, 2.18, 2.33, 2.45, 2.54, 2.67, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.23, 0.0, -0.15, -0.26, -0.32, -0.37, -0.39, -0.32, -0.21, -0.04, 0.17, 0.48, 0.93, 1.06, 1.03, 1.03, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -0.69, -0.61, -0.58, -0.54, -0.49, -0.39, -0.26, -0.11, 0.01, 0.23, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1.38, 1.3, 1.26, 1.18, 1.13, 1.11, 1.08, 1.16, 1.49, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -1.74, -1.71, -1.66, -1.67, -1.73, -1.84, -2.0, -2.23, -3.09, -3.21, -3.28, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -2.37, -2.62, -2.75, -2.84, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -0.81, -0.67, -0.53, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1.06, 1.01, 1.07, 1.19, 1.35, 1.42, 1.45, 1.5, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.43, 0.36, 0.24, 0.13, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "words": [{"w": "we", "ini": 0.08, "fin": 0.14, "ph": ["w", "i"]}, {"w": "are", "ini": 0.18, "fin": 0.28, "ph": ["a", "ɾ"]}, {"w": "from", "ini": 0.32, "fin": 0.46, "ph": ["f", "ɾ", "ɔ", "m"]}, {"w": "Curaçao,", "ini": 0.54, "fin": 1.08, "ph": ["k", "u", "ɾ", "a", "s", "a", "w"]}, {"w": "and", "ini": 1.16, "fin": 1.28, "ph": ["ɛ", "n"]}, {"w": "here", "ini": 1.34, "fin": 1.46, "ph": ["h", "i", "ɾ"]}, {"w": "in", "ini": 1.5, "fin": 1.6, "ph": ["i", "n"]}, {"w": "Curaçao", "ini": 1.64, "fin": 2.12, "ph": ["k", "u", "ɾ", "a", "s", "a", "w"]}, {"w": "we,", "ini": 2.16, "fin": 2.5, "ph": ["w", "i"]}, {"w": "we", "ini": 2.66, "fin": 2.82, "ph": ["w", "i"]}, {"w": "speak", "ini": 2.92, "fin": 3.1, "ph": ["s", "p", "i", "k"]}, {"w": "four", "ini": 3.2, "fin": 3.46, "ph": ["f", "o", "ɾ"]}, {"w": "languages.", "ini": 3.52, "fin": 4.14, "ph": ["l", "ɛ", "ŋ", "g", "w", "i", "dʒ", "i", "s"]}], "notes": ["Tapped [ɾ] (as in Papiamentu and Spanish) instead of English [ɹ]: are, from, four.", "“Curaçao” said the local way, [kuɾaˈsaw], not the English [ˈkjʊəɹəsaʊ].", "No long/short vowel contrast: speak [spik]."]}, {"id": "cur2", "place": "Curaçao", "who": "Curaçao speaker (Papiamentu, Dutch, English, Spanish)", "color": "#0E7C74", "audio": "assets/lab/cur2.mp3", "dur": 2.74, "hop": 0.01, "median": 263, "pitch": [null, 0.36, 0.36, 0.21, 0.02, 0.0, -0.0, 0.02, 0.12, 0.18, 0.13, -0.01, -0.1, -0.27, -0.35, -0.4, -0.43, -0.42, -0.38, -0.33, -0.26, -0.23, -0.19, -0.15, -0.13, -0.09, -0.06, -0.05, -0.04, -0.06, -0.08, -0.11, -0.16, -0.22, -0.28, -0.32, -0.35, -0.38, -0.39, -0.41, -0.43, -0.52, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2.18, 1.47, 1.16, 0.98, 0.81, 0.68, 0.65, 0.62, 0.71, null, null, null, null, null, null, null, null, null, 0.69, 0.54, 0.32, 0.08, -0.27, -0.45, -0.53, -0.62, -0.66, -0.71, -0.99, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1.58, 1.63, 1.69, 1.77, 1.86, 1.92, 1.94, 2.0, 1.99, 2.0, 2.02, 1.92, 1.97, 2.08, 2.25, 2.29, 2.18, 1.99, 1.86, 1.79, 1.78, 1.82, 1.92, 2.1, 2.36, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -2.82, -3.03, -3.19, -3.33, null, null, null, -2.67, -2.65, -2.62, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1.53, 1.49, 1.44, 1.36, 1.29, 1.25, null, null, 1.34, 1.31, 1.22, 1.06, null, null, 0.78, 0.76, 0.74, 0.72, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -1.13, -1.24, -1.35, -1.4, -1.42, -1.4, -1.35, -1.22, -1.1, null, null, null, null, null, null, null, null, null, null], "words": [{"w": "The", "ini": 0.06, "fin": 0.18, "ph": ["d", "ə"]}, {"w": "third", "ini": 0.64, "fin": 0.82, "ph": ["t", "ɛ", "ɾ", "d"]}, {"w": "one", "ini": 0.9, "fin": 0.98, "ph": ["w", "a", "n"]}, {"w": "is", "ini": 1.04, "fin": 1.14, "ph": ["i", "s"]}, {"w": "English,", "ini": 1.22, "fin": 1.56, "ph": ["i", "ŋ", "g", "l", "i", "ʃ"]}, {"w": "what", "ini": 1.62, "fin": 1.72, "ph": ["w", "a", "t"]}, {"w": "I'm", "ini": 1.76, "fin": 1.86, "ph": ["a", "i", "m"]}, {"w": "speaking", "ini": 1.96, "fin": 2.24, "ph": ["s", "p", "i", "k", "i", "ŋ"]}, {"w": "right", "ini": 2.28, "fin": 2.44, "ph": ["ɾ", "a", "i", "t"]}, {"w": "now.", "ini": 2.52, "fin": 2.68, "ph": ["n", "a", "w"]}], "notes": ["th-stopping: the → [də], third → [tɛɾd].", "Tapped [ɾ] again: right [ɾait].", "English is one of four languages she uses every day."]}, {"id": "jam1", "place": "Jamaica", "who": "Tajaun, from Manchester, Jamaica (Wikitongues)", "color": "#D9542B", "audio": "assets/lab/jam1.mp3", "dur": 2.64, "hop": 0.01, "median": 118, "pitch": [null, null, null, null, null, null, null, 3.76, 3.61, 3.63, 3.73, null, 3.98, 4.06, 4.14, 4.19, 4.16, 4.1, 3.94, 3.8, 3.84, 3.9, 4.1, null, 3.94, 3.68, 3.54, 3.42, 3.3, null, 3.1, 2.97, 2.83, 2.79, 2.71, 2.59, 2.7, 2.66, 2.49, 2.39, 2.26, 2.14, 2.02, 1.88, 1.69, 1.49, 0.95, 1.32, 1.38, 2.02, 2.01, 1.72, 1.49, 1.29, 1.06, 0.96, 0.81, 0.61, null, -0.12, -0.14, null, null, null, null, null, null, -0.23, -0.46, -0.72, -0.94, -1.12, -1.19, -1.22, -1.28, -1.27, null, null, null, null, -1.38, -1.64, -1.78, -1.93, -1.99, -2.03, -2.04, -1.99, -1.93, -1.86, -1.77, -1.81, -1.85, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.09, 0.14, 0.12, 0.19, 0.15, 0.12, 0.02, -0.15, -0.28, -0.41, -0.48, -0.5, -0.38, -0.38, -0.33, -0.28, -0.33, -0.33, -0.39, -0.52, -0.63, -0.78, -0.95, -1.1, -1.2, -1.28, -1.33, -1.4, -1.57, -1.54, -1.67, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.55, -0.07, -0.1, -0.08, 0.64, null, null, null, null, null, null, 0.07, -0.04, -0.29, -0.52, -0.71, -0.8, -0.56, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.84, 0.66, 0.53, 0.48, 0.37, 0.21, 0.1, -0.18, -0.36, -0.4, -0.38, -0.3, -0.01, 0.04, -0.05, -0.11, -0.32, -0.46, -0.46, -0.38, null, null, null, null, null, null, null, null, null, null, null, null, 0.21, 0.01, -0.21, -0.33, -0.4, 3.43, -0.49, -0.48, -0.43, -0.25, -0.02, 0.33, 0.79, 1.09, 1.33, 1.96, 2.39, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "words": [{"w": "Wagwan", "ini": 0.08, "fin": 0.4, "ph": ["w", "a", "g", "w", "a", "n"]}, {"w": "everybody.", "ini": 0.44, "fin": 0.94, "ph": ["ɛ", "v", "ɹ", "i", "b", "a", "d", "i"]}, {"w": "Uh,", "ini": 1.26, "fin": 1.46, "ph": ["ə"]}, {"w": "big", "ini": 1.6, "fin": 1.72, "ph": ["b", "i", "g"]}, {"w": "up", "ini": 1.78, "fin": 1.86, "ph": ["ɔ", "p"]}, {"w": "to", "ini": 1.92, "fin": 1.98, "ph": ["t", "u"]}, {"w": "unnu", "ini": 2.02, "fin": 2.18, "ph": ["u", "n", "u"]}, {"w": "self.", "ini": 2.26, "fin": 2.56, "ph": ["s", "ɛ", "l", "f"]}], "notes": ["Wagwan = “What’s going on?”, a greeting.", "unnu = “you” (plural), a word from West African languages.", "big up = respect, a shout-out. The vowel of up is rounded: [ɔp]."]}, {"id": "jam2", "place": "Jamaica", "who": "Tajaun, from Manchester, Jamaica (Wikitongues)", "color": "#D9542B", "audio": "assets/lab/jam2.mp3", "dur": 3.82, "hop": 0.01, "median": 114, "pitch": [null, null, 2.38, 2.18, 1.81, 1.56, 1.37, 1.24, 1.16, 1.03, 0.93, null, null, null, null, null, null, null, null, null, null, null, null, 1.6, 1.47, 1.39, 1.26, 1.18, 1.15, 1.2, 1.27, 1.33, 1.33, 1.26, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1.0, 0.91, 0.89, 0.95, 1.09, 1.17, 1.09, 1.09, 1.06, 0.94, 0.89, 0.79, 0.68, 0.67, 0.7, 0.89, 0.92, 0.97, 1.06, 1.37, null, null, null, 1.68, 1.51, 1.57, 1.56, 1.55, 1.58, 1.51, 1.4, 1.32, 1.25, 1.13, 1.02, 0.79, 0.55, 0.52, 0.71, null, null, null, null, null, null, null, null, 0.31, 0.11, -0.0, -0.13, -0.32, -0.4, -0.43, -0.63, -0.49, -0.31, -0.17, -0.28, 0.13, null, null, null, 0.42, 0.2, 0.11, -0.02, -0.11, -0.12, -0.22, -0.21, -0.15, -0.06, 0.19, 0.38, 0.38, 0.48, 0.59, 0.44, 0.38, 0.25, 0.14, 0.1, 0.02, 0.07, 0.1, 0.1, 0.15, 0.08, 0.01, -0.08, -0.16, -0.19, -0.24, -0.22, -0.28, -0.04, -0.08, null, null, null, null, null, null, null, null, null, 1.85, 1.41, 1.11, 0.77, 0.39, 0.26, 0.14, 0.05, 0.0, -0.06, -0.06, -0.1, -0.12, -0.13, -0.19, -0.2, -0.24, -0.26, -0.26, -0.17, -0.0, 0.22, 0.51, 0.62, 0.91, 1.06, 1.07, 1.2, 1.51, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2.01, 1.35, 0.78, 0.36, -0.07, -0.25, -0.06, 0.31, 0.2, 0.14, 0.12, 0.03, 0.05, 0.07, 0.07, 0.02, 0.05, 0.03, 0.61, null, null, null, null, null, null, null, null, -0.63, -0.24, -0.51, -0.28, -0.21, -0.1, -0.06, -0.1, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.71, 0.42, 0.3, 0.17, 0.09, 0.01, -0.1, -0.15, -0.22, -0.3, -0.34, -0.4, -0.48, -0.4, -0.4, null, null, null, null, 0.31, 0.12, -0.04, -0.12, -0.17, -0.21, null, -0.01, -0.11, -0.21, -0.31, -0.44, -0.46, -0.3, -0.18, -0.19, -0.28, -0.35, -0.42, -0.47, -0.49, -0.55, -0.61, -0.7, -0.9, -1.08, null, null, null, null, 0.47, 0.11, -0.06, -0.23, -0.4, -0.46, -0.59, -0.56, -0.12, -0.13, -0.02, -0.06, -0.02, -0.11, -0.24, -0.28, -0.43, -0.54, -0.66, -0.79, -0.97, -1.32, -1.11, null, null, null, null, null, null, null, null, -0.46, -0.52, -0.57, -0.64, -0.73, -0.82, -0.93, -1.03, -1.0, -1.04, -1.29, -1.46, -1.58, -1.65, -1.52, -1.34, null, null, null, null, null, null, null, null, null, null, null, 0.35, -0.02, -0.24, -0.37, -0.48, -0.64, -0.84, -0.97], "words": [{"w": "just", "ini": 0.06, "fin": 0.22, "ph": ["dʒ", "ɔ", "s"]}, {"w": "recently", "ini": 0.44, "fin": 0.6, "ph": ["ɹ", "i", "s", "ɛ", "n", "l", "i"]}, {"w": "me", "ini": 0.64, "fin": 0.7, "ph": ["m", "i"]}, {"w": "boss", "ini": 0.78, "fin": 1.02, "ph": ["b", "ɑ", "s"]}, {"w": "a", "ini": 1.06, "fin": 1.12, "ph": ["a"]}, {"w": "Jamaican.", "ini": 1.18, "fin": 1.88, "ph": ["dʒ", "a", "m", "e", "k", "a", "n"]}, {"w": "Most", "ini": 2.16, "fin": 2.32, "ph": ["m", "o", "s"]}, {"w": "of", "ini": 2.36, "fin": 2.44, "ph": ["ɔ", "v"]}, {"w": "me", "ini": 2.5, "fin": 2.52, "ph": ["m", "i"]}, {"w": "co-worker", "ini": 2.52, "fin": 2.84, "ph": ["k", "o", "w", "ɔ", "k", "a"]}, {"w": "them", "ini": 2.86, "fin": 2.94, "ph": ["d", "ɛ", "m"]}, {"w": "a", "ini": 2.96, "fin": 3.04, "ph": ["a"]}, {"w": "Jamaican", "ini": 3.08, "fin": 3.56, "ph": ["dʒ", "a", "m", "e", "k", "a", "n"]}, {"w": "too", "ini": 3.64, "fin": 3.74, "ph": ["t", "u"]}], "notes": ["me = “I” and “my”: “me boss” = my boss.", "a = “is/are”: “me boss a Jamaican” = my boss is Jamaican.", "Plural with them: “co-worker them” = my co-workers. Clusters drop: just [dʒɔs], most [mos]."]}, {"id": "tri1", "place": "Trinidad", "who": "Trinidadian chef (Culinary Institute of America)", "color": "#B8860B", "audio": "assets/lab/tri1.mp3", "dur": 4.66, "hop": 0.01, "median": 159, "pitch": [null, null, null, null, 1.13, 1.52, 2.0, 2.42, 2.74, 2.97, 3.25, 3.44, 3.93, 4.8, 4.9, 5.03, 5.01, null, null, null, null, null, null, null, null, null, null, null, 9.86, 9.44, null, null, null, null, null, null, null, 2.9, 2.69, 2.66, 2.64, null, null, 3.37, 4.27, 5.22, 6.48, 7.29, 7.69, 7.95, 8.37, 8.63, 8.81, 8.98, 9.14, 9.33, 9.33, 9.11, 8.58, 8.37, 7.91, null, null, null, null, null, null, null, 9.48, 8.79, 8.43, null, null, null, null, null, null, null, null, 0.79, 0.7, 0.61, 0.43, 0.31, 0.26, 0.27, 0.29, 0.28, 0.29, 0.24, 0.22, null, 0.69, 0.68, 0.65, 0.64, 0.58, -0.07, -0.5, null, null, null, null, -1.07, -0.93, 0.19, 0.49, 0.72, 0.95, 1.01, 1.04, 1.05, 1.1, 1.02, 0.95, 0.87, 0.81, 0.72, 0.63, 0.56, 0.47, 0.44, 0.45, 0.5, 0.59, 0.65, 0.73, 0.8, 0.79, 0.74, 0.44, -0.14, -1.12, -1.28, -1.18, -1.17, -0.71, -0.22, 0.17, 0.39, 0.53, 0.54, 0.56, 0.55, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -0.42, -0.22, 0.2, 0.31, 0.37, 0.38, 0.34, 0.18, 0.0, -0.08, -0.13, -0.24, -0.39, -0.51, -0.69, -0.79, null, 11.05, 10.84, 10.94, -1.55, null, null, null, null, null, null, null, null, null, null, -1.54, -2.04, -1.96, -1.95, -1.92, -1.82, -1.89, -1.94, -2.09, -2.99, -2.64, -2.39, -1.51, -1.07, -1.02, -1.03, -1.04, -1.04, -1.12, -1.59, -1.78, -1.87, -1.84, -1.81, -1.69, -1.48, -1.31, -0.8, -0.57, -0.33, -0.21, 0.15, 0.35, 0.53, 0.85, 1.37, 1.49, 2.03, 2.16, 2.15, 2.11, 2.04, 1.84, 1.38, 1.38, 1.42, 1.5, 1.57, 1.66, 1.83, 2.08, 2.1, 2.16, 2.12, 1.68, 1.01, 0.68, 0.8, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -1.27, -1.3, -1.33, -1.44, -1.6, -1.74, -1.89, -2.13, -2.34, -2.52, -2.95, null, null, null, -4.39, -4.5, -4.46, -4.31, -3.86, -2.66, -2.3, -2.18, -2.17, -2.15, -2.13, -2.17, -2.21, 9.49, -2.65, -2.81, -3.01, -3.13, 8.9, -3.37, -3.45, -3.53, -3.57, -3.63, -3.64, -3.67, -3.72, -3.62, -3.57, -3.48, -3.38, -3.34, -3.22, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -3.6, -3.59, -3.51, -3.43, -2.81, -2.46, -2.47, -2.55, -2.86, -2.9, -3.08, -3.15, -2.76, -3.16, -3.56, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -1.37, -1.42, -1.47, -1.59, -2.45, -3.09, null, -4.17, -4.85, -5.49, -5.66, -6.27, -7.1, -7.53, -7.43, -7.52, -7.86, -7.78, -7.99, -7.98, -7.74, null, null, null, null, null, null, null], "words": [{"w": "Well,", "ini": 0.06, "fin": 0.14, "ph": ["w", "ɛ", "l"]}, {"w": "the", "ini": 0.16, "fin": 0.22, "ph": ["d", "ə"]}, {"w": "callaloo", "ini": 0.26, "fin": 0.62, "ph": ["k", "a", "l", "a", "l", "u"]}, {"w": "Trinidad", "ini": 0.66, "fin": 0.94, "ph": ["t", "ɹ", "i", "n", "i", "d", "a", "d"]}, {"w": "is", "ini": 0.98, "fin": 1.08, "ph": ["i", "z"]}, {"w": "made", "ini": 1.16, "fin": 1.36, "ph": ["m", "e", "d"]}, {"w": "with", "ini": 1.42, "fin": 1.56, "ph": ["w", "i", "t"]}, {"w": "the,", "ini": 1.62, "fin": 1.78, "ph": ["d", "ə"]}, {"w": "with", "ini": 1.94, "fin": 2.04, "ph": ["w", "i", "t"]}, {"w": "the", "ini": 2.06, "fin": 2.14, "ph": ["d", "ə"]}, {"w": "leaves", "ini": 2.24, "fin": 2.8, "ph": ["l", "i", "v", "z"]}, {"w": "of", "ini": 2.9, "fin": 3.0, "ph": ["ɔ", "v"]}, {"w": "the,", "ini": 3.06, "fin": 3.22, "ph": ["d", "ə"]}, {"w": "of", "ini": 3.92, "fin": 3.96, "ph": ["ɔ", "v"]}, {"w": "the", "ini": 4.0, "fin": 4.06, "ph": ["d", "ə"]}, {"w": "dasheen.", "ini": 4.12, "fin": 4.58, "ph": ["d", "a", "ʃ", "i", "n"]}], "notes": ["th-stopping: the [də], with [wit].", "The vowel of made is a pure [e], not the English glide [eɪ].", "callaloo and dasheen (taro) are Caribbean food words."]}, {"id": "tri2", "place": "Trinidad", "who": "Trinidadian chef (Culinary Institute of America)", "color": "#B8860B", "audio": "assets/lab/tri2.mp3", "dur": 2.88, "hop": 0.01, "median": 170, "pitch": [null, null, null, null, null, null, null, -0.08, -0.2, -0.32, -0.58, -1.12, -2.13, -2.33, -3.23, -2.84, null, 1.19, 1.73, 2.02, 2.11, 2.16, 2.26, 2.36, null, null, null, null, null, null, null, null, null, 6.42, 6.19, 5.94, 5.83, 5.71, 5.58, 5.27, 4.54, 3.04, -9.08, null, 4.64, 5.23, 5.28, 5.18, 5.14, 5.05, 4.88, 4.73, 4.53, 4.35, null, null, 10.94, 10.76, 10.59, 10.42, 10.18, 2.87, 2.69, 2.57, 2.53, 2.44, 2.2, null, null, null, null, null, null, null, null, null, null, null, -3.82, -3.77, -3.25, -1.46, -0.8, -0.31, -0.08, 0.03, 0.16, 0.25, -0.07, -0.32, -0.59, null, null, null, null, null, null, null, null, null, -0.03, 0.54, 0.88, 1.18, 1.5, 1.87, 2.09, 2.05, null, null, 4.34, 4.39, 4.22, 4.06, 3.77, 3.45, 3.26, 2.73, null, 0.44, -0.15, -0.57, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -3.84, -4.03, -4.38, -4.65, -4.86, -5.07, -5.23, -5.48, -5.64, -5.37, -5.15, -4.67, -4.34, -4.09, -3.81, -3.9, -4.01, -4.14, -4.28, -4.55, -5.15, null, null, null, null, null, null, null, null, null, -2.37, -2.74, -2.86, -2.8, -2.95, -2.99, -2.9, -2.62, -1.89, -1.33, -0.79, -0.19, 0.27, 0.64, 1.06, 1.52, 1.8, 1.88, 1.81, 1.55, -0.13, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -4.53, -4.27, null, null, null, null, -6.12, -6.27, null, null, null, null, null, -3.85, -3.9, -3.94, -3.97, -4.34, null, null, null, null, null, null, null, null, null, null, 5.02, 4.92, 4.83, 4.3, 3.52, 2.62, 2.41, null, null, null, null, null, null, null, null, null, -6.49, -6.51, -6.48, -2.43, -6.37, null, null, null, null, null], "words": [{"w": "So", "ini": 0.06, "fin": 0.14, "ph": ["s", "o"]}, {"w": "this", "ini": 0.2, "fin": 0.32, "ph": ["d", "i", "s"]}, {"w": "is", "ini": 0.38, "fin": 0.48, "ph": ["i", "z"]}, {"w": "a,", "ini": 0.54, "fin": 0.64, "ph": ["ə"]}, {"w": "this,", "ini": 0.84, "fin": 0.94, "ph": ["d", "i", "s"]}, {"w": "this", "ini": 1.02, "fin": 1.12, "ph": ["d", "i", "s"]}, {"w": "a", "ini": 1.18, "fin": 1.22, "ph": ["a"]}, {"w": "dasheen.", "ini": 1.26, "fin": 1.62, "ph": ["d", "a", "ʃ", "i", "n"]}, {"w": "It's", "ini": 1.66, "fin": 1.76, "ph": ["i", "t", "s"]}, {"w": "a", "ini": 1.8, "fin": 1.84, "ph": ["ə"]}, {"w": "root", "ini": 1.9, "fin": 2.06, "ph": ["ɹ", "u", "t"]}, {"w": "vegetable.", "ini": 2.1, "fin": 2.4, "ph": ["v", "ɛ", "dʒ", "t", "ə", "b", "l"]}, {"w": "It's", "ini": 2.4, "fin": 2.44, "ph": ["i", "t", "s"]}, {"w": "a", "ini": 2.48, "fin": 2.52, "ph": ["ə"]}, {"w": "tuber.", "ini": 2.58, "fin": 2.82, "ph": ["t", "j", "u", "b", "ə"]}], "notes": ["Zero copula: “this a dasheen” = this is a dasheen.", "th-stopping: this [dis].", "Non-rhotic ending: tuber [tjubə], with no final r."]}];
+
+/* Aparato fonador animado (corte sagital).
+   Muestra cómo se articula cada sonido del AFI: posición de la lengua, labios,
+   velo del paladar (aire por la boca o por la nariz) y cuerdas vocales.
+   Es un esquema a partir de la transcripción, no un registro de la boca real. */
+(function () {
+  const host = document.getElementById('fonador-svg');
+  if (!host) return;
+  const info = document.getElementById('fonador-info');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /* ---------- Lugares de articulación (punto de constricción) ---------- */
+  const PLACE = {
+    bilabial: [68, 205], labiodental: [82, 205], dental: [96, 199], interdental: [90, 205],
+    alveolar: [107, 190], postalveolar: [118, 183], palatal: [165, 170], velar: [245, 174],
+    labiovelar: [245, 176], glotal: [297, 318]
+  };
+
+  /* ---------- Posturas de la lengua: punta, lámina, dorso, raíz ---------- */
+  const TONGUE = {
+    reposo: [[102, 222], [140, 214], [200, 206], [258, 232]],
+    alveolar: [[106, 191], [136, 201], [195, 207], [258, 232]],
+    alveolarFric: [[106, 195], [137, 202], [195, 207], [258, 232]],
+    dental: [[97, 200], [134, 203], [195, 207], [258, 232]],
+    interdental: [[89, 205], [128, 206], [195, 208], [258, 232]],
+    postalveolar: [[113, 188], [140, 182], [195, 199], [258, 230]],
+    palatal: [[101, 218], [132, 192], [167, 172], [250, 222]],
+    palatalFric: [[101, 218], [132, 194], [167, 176], [250, 222]],
+    velar: [[102, 222], [152, 214], [244, 175], [268, 214]],
+    velarFric: [[102, 222], [152, 214], [244, 180], [268, 216]],
+    velarAprox: [[102, 222], [152, 214], [242, 185], [268, 218]],
+    i: [[100, 216], [130, 190], [170, 177], [250, 222]],
+    e: [[100, 218], [134, 198], [185, 189], [252, 226]],
+    a: [[102, 228], [142, 226], [205, 218], [255, 240]],
+    o: [[106, 226], [150, 220], [225, 196], [262, 214]],
+    u: [[108, 226], [155, 220], [238, 183], [266, 206]]
+  };
+
+  /* ---------- Inventario ---------- */
+  // m: modo, l: lugar, v: sonora, lab: labios, vel: velo bajado, t: postura de lengua
+  const PH = {
+    p: { m: 'oclusiva', l: 'bilabial', v: false, lab: 'cerrados', t: 'reposo' },
+    b: { m: 'oclusiva', l: 'bilabial', v: true, lab: 'cerrados', t: 'reposo' },
+    β: { m: 'aproximante', l: 'bilabial', v: true, lab: 'casi', t: 'reposo' },
+    m: { m: 'nasal', l: 'bilabial', v: true, lab: 'cerrados', t: 'reposo', vel: 1 },
+    f: { m: 'fricativa', l: 'labiodental', v: false, lab: 'labiodental', t: 'reposo' },
+    t: { m: 'oclusiva', l: 'dental', v: false, t: 'dental' },
+    d: { m: 'oclusiva', l: 'dental', v: true, t: 'dental' },
+    ð: { m: 'aproximante', l: 'interdental', v: true, t: 'interdental' },
+    θ: { m: 'fricativa', l: 'interdental', v: false, t: 'interdental' },
+    s: { m: 'fricativa', l: 'alveolar', v: false, t: 'alveolarFric', sib: true },
+    z: { m: 'fricativa', l: 'alveolar', v: true, t: 'alveolarFric', sib: true },
+    n: { m: 'nasal', l: 'alveolar', v: true, t: 'alveolar', vel: 1 },
+    l: { m: 'lateral', l: 'alveolar', v: true, t: 'alveolar' },
+    ɾ: { m: 'vibrante simple', l: 'alveolar', v: true, t: 'alveolar' },
+    r: { m: 'vibrante múltiple', l: 'alveolar', v: true, t: 'alveolar', trill: true },
+    tʃ: { m: 'africada', l: 'postalveolar', v: false, t: 'postalveolar' },
+    ʝ: { m: 'fricativa', l: 'palatal', v: true, t: 'palatalFric' },
+    ɲ: { m: 'nasal', l: 'palatal', v: true, t: 'palatal', vel: 1 },
+    j: { m: 'aproximante (semivocal)', l: 'palatal', v: true, t: 'i' },
+    k: { m: 'oclusiva', l: 'velar', v: false, t: 'velar' },
+    g: { m: 'oclusiva', l: 'velar', v: true, t: 'velar' },
+    ɣ: { m: 'aproximante', l: 'velar', v: true, t: 'velarAprox' },
+    x: { m: 'fricativa', l: 'velar', v: false, t: 'velarFric' },
+    ŋ: { m: 'nasal', l: 'velar', v: true, t: 'velar', vel: 1 },
+    w: { m: 'aproximante (semivocal)', l: 'labiovelar', v: true, t: 'u', lab: 'redondeados' },
+    h: { m: 'fricativa (aspiración)', l: 'glotal', v: false, t: 'reposo' },
+    a: { m: 'vocal', l: 'central open', v: true, t: 'a', jaw: 7 },
+    e: { m: 'vocal', l: 'front close-mid', v: true, t: 'e', jaw: 3 },
+    i: { m: 'vocal', l: 'front close', v: true, t: 'i', jaw: 1 },
+    o: { m: 'vocal', l: 'back close-mid', v: true, t: 'o', lab: 'redondeados', jaw: 4 },
+    u: { m: 'vocal', l: 'back close', v: true, t: 'u', lab: 'redondeados', jaw: 1 },
+    ɹ: { m: 'aproximante', l: 'postalveolar', v: true, t: 'postalveolar', lab: 'redondeados' },
+    ʃ: { m: 'fricativa', l: 'postalveolar', v: false, t: 'postalveolar', sib: true, lab: 'redondeados' },
+    ʒ: { m: 'fricativa', l: 'postalveolar', v: true, t: 'postalveolar', sib: true, lab: 'redondeados' },
+    dʒ: { m: 'africada', l: 'postalveolar', v: true, t: 'postalveolar' },
+    v: { m: 'fricativa', l: 'labiodental', v: true, lab: 'labiodental', t: 'reposo' },
+    ʔ: { m: 'oclusiva', l: 'glotal', v: false, t: 'reposo' },
+    ɛ: { m: 'vocal', l: 'front open-mid', v: true, t: 'e', jaw: 5 },
+    ɪ: { m: 'vocal', l: 'front near-close', v: true, t: 'i', jaw: 2 },
+    æ: { m: 'vocal', l: 'front near-open', v: true, t: 'a', jaw: 6 },
+    ə: { m: 'vocal', l: 'central mid (schwa)', v: true, t: 'e', jaw: 3 },
+    ʌ: { m: 'vocal', l: 'back open-mid', v: true, t: 'a', jaw: 5 },
+    ɑ: { m: 'vocal', l: 'back open', v: true, t: 'a', jaw: 7 },
+    ɔ: { m: 'vocal', l: 'back open-mid', v: true, t: 'o', lab: 'redondeados', jaw: 5 },
+    ʊ: { m: 'vocal', l: 'back near-close', v: true, t: 'u', lab: 'redondeados', jaw: 2 },
+    '·': { m: 'reposo', l: '', v: false, t: 'reposo', rest: true }
+  };
+
+  /* ---------- Dibujo estático ---------- */
+  host.innerHTML = `
+  <svg viewBox="0 0 400 340" class="w-full h-auto select-none" style="max-height:600px;display:block;margin:0 auto" role="img" aria-label="Vocal tract, side view">
+    <defs>
+      <marker id="fz-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#0EA5E9"/></marker>
+      <radialGradient id="fz-skin" cx="35%" cy="40%" r="80%"><stop offset="0" stop-color="#FBEDE0"/><stop offset="1" stop-color="#F1D9C3"/></radialGradient>
+      <linearGradient id="fz-tongue-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8707A"/><stop offset="1" stop-color="#C2414F"/></linearGradient>
+    </defs>
+    <!-- cabeza -->
+    <path d="M128,6 C104,20 92,46 94,80 L84,96 C70,108 52,124 46,140 C42,150 50,157 62,158 L66,168 C60,176 57,186 60,194 L64,205 L60,214 C58,226 64,236 72,240 C66,256 72,280 94,290 C128,300 152,306 166,320 L174,340 L400,340 L400,6 Z"
+      fill="url(#fz-skin)" stroke="#C9A58A" stroke-width="1.5"/>
+    <!-- cavidad nasal -->
+    <path d="M60,160 C70,146 92,134 130,130 C180,126 240,128 288,146 L296,170 C270,164 240,160 200,158 C160,158 128,166 104,180 C90,172 74,166 60,160 Z"
+      fill="#FBE3D9" stroke="#D8A992" stroke-width="1.2"/>
+    <!-- cavidad oral y faringe -->
+    <path d="M64,200 L92,198 C98,192 102,188 106,187 C130,174 175,163 238,166 C262,168 282,176 296,186 L302,318 L296,330 L270,326 C262,300 250,282 230,270 C182,252 130,248 100,238 L92,214 L64,210 Z"
+      fill="#FFF7EE" stroke="#D8A992" stroke-width="1.2"/>
+    <!-- paladar duro (hueso) -->
+    <path d="M104,186 C130,172 175,161 238,165" fill="none" stroke="#E2B796" stroke-width="7" stroke-linecap="round"/>
+    <!-- flujo de aire -->
+    <path id="fz-air-oral" d="M296,318 C298,260 296,214 286,196 C262,190 200,196 150,204 C120,208 92,206 34,206" fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#fz-arrow)" opacity="0"/>
+    <path id="fz-air-nasal" d="M296,318 C298,250 296,200 292,168 C270,150 200,140 130,142 C96,146 72,154 40,166" fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#fz-arrow)" opacity="0"/>
+    <!-- lengua -->
+    <path id="fz-tongue" fill="url(#fz-tongue-grad)" stroke="#A8323F" stroke-width="1.2"/>
+    <!-- velo del paladar -->
+    <path id="fz-velum" fill="none" stroke="#E7A291" stroke-width="10" stroke-linecap="round"/>
+    <!-- dientes -->
+    <path d="M85,184 L97,184 L96,201 L90,204 L86,200 Z" fill="#FFFFFF" stroke="#BFB5A6" stroke-width="1"/>
+    <g id="fz-jaw">
+      <path d="M88,213 L95,210 L99,227 L91,229 Z" fill="#FFFFFF" stroke="#BFB5A6" stroke-width="1"/>
+      <path id="fz-lip-low" fill="#D98C84" stroke="#B5675F" stroke-width="1"/>
+    </g>
+    <path id="fz-lip-up" fill="#D98C84" stroke="#B5675F" stroke-width="1"/>
+    <!-- constricción -->
+    <g id="fz-mark" opacity="0"></g>
+    <!-- glotis (vista superior) -->
+    <g transform="translate(348,286)">
+      <circle r="27" fill="#FFF7EE" stroke="#D8A992"/>
+      <path id="fz-fold-l" stroke="#C2414F" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path id="fz-fold-r" stroke="#C2414F" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <text y="40" text-anchor="middle" font-size="9" font-family="JetBrains Mono, monospace" fill="#6E5B4B">vocal folds</text>
+    </g>
+    <path d="M300,320 L322,296" stroke="#D8A992" stroke-dasharray="3 3"/>
+    <!-- nombres -->
+    <g id="fz-labels" font-size="9" font-family="JetBrains Mono, monospace" fill="#3E4A4B">
+      ${[['lips', 30, 236, 62, 212], ['teeth', 36, 182, 88, 190], ['alveolar ridge', 112, 222, 106, 190], ['hard palate', 205, 116, 190, 163],
+         ['soft palate', 290, 128, 270, 176], ['nasal cavity', 112, 112, 140, 138], ['tongue', 170, 238, 180, 214], ['pharynx', 318, 216, 300, 230]]
+        .map(([t, x, y, x2, y2]) => `<line x1="${x}" y1="${y + 2}" x2="${x2}" y2="${y2}" stroke="#94A3B8" stroke-width="0.8"/><text x="${x}" y="${y}" text-anchor="middle" paint-order="stroke" stroke="#FFF7EE" stroke-width="3">${t}</text>`).join('')}
+    </g>
+  </svg>`;
+  const $ = (id) => host.querySelector('#' + id);
+  const tongueEl = $('fz-tongue'), velEl = $('fz-velum'), lipUp = $('fz-lip-up'), lipLow = $('fz-lip-low');
+  const jawEl = $('fz-jaw'), mark = $('fz-mark'), airO = $('fz-air-oral'), airN = $('fz-air-nasal');
+  const foldL = $('fz-fold-l'), foldR = $('fz-fold-r'), labels = $('fz-labels');
+
+  /* ---------- Geometría animable ---------- */
+  const R0 = [268, 322];
+  function catmull(pts) {
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+    }
+    return d;
+  }
+  function render(st) {
+    const [T, B, D, K] = st.tongue;
+    const top = catmull([T, B, D, K, R0]);
+    tongueEl.setAttribute('d', `${top} C250,292 200,268 150,256 C122,250 104,244 ${T[0] - 4},${T[1] + 12} C${T[0] - 6},${T[1] + 6} ${T[0] - 3},${T[1] + 1} ${T[0]},${T[1]} Z`);
+    // velo: 0 subido (cierra la nariz), 1 bajado
+    const v = st.vel;
+    const tip = [292 - 18 * v, 184 + 22 * v];
+    velEl.setAttribute('d', `M238,166 Q${266 - 4 * v},${170 + 4 * v} ${tip[0]},${tip[1]}`);
+    // labios: cierre (0 abierto, 1 cerrado), redondeo (0..1), mandíbula (px)
+    const c = st.close, r = st.round, j = st.jaw;
+    const px = -6 * r;
+    lipUp.setAttribute('d', `M64,186 C${57 + px},192 ${56 + px},200 ${64 + px},${203 + 2 * c} L86,${201 + c} L86,188 Z`);
+    const ly = 210 - 6 * c + j * 0.6;
+    lipLow.setAttribute('d', `M${66 + px},${ly} C${57 + px},${ly + 3} ${58 + px},${ly + 14} ${66},${ly + 18} L86,${ly + 14} L86,${ly + 2} Z`);
+    jawEl.setAttribute('transform', `translate(0,${j * 0.6})`);
+    // labiodental: el labio inferior sube hasta los dientes de arriba
+    if (st.ld > 0) lipLow.setAttribute('transform', `translate(${6 * st.ld},${-6 * st.ld})`); else lipLow.removeAttribute('transform');
+    // cuerdas vocales (vista superior): abiertas en sordas, juntas en sonoras
+    const o = st.open;
+    foldL.setAttribute('d', `M-2,-18 L${-3 - 12 * o},16`);
+    foldR.setAttribute('d', `M2,-18 L${3 + 12 * o},16`);
+  }
+
+  let cur = { tongue: TONGUE.reposo.map(p => p.slice()), vel: 0, close: 0, round: 0, jaw: 2, ld: 0, open: 1 };
+  function target(ph) {
+    const P = PH[ph] || PH['·'];
+    const lab = P.lab;
+    return {
+      tongue: TONGUE[P.t].map(p => p.slice()),
+      vel: P.vel ? 1 : 0,
+      close: lab === 'cerrados' ? 1 : lab === 'casi' ? 0.7 : 0,
+      round: lab === 'redondeados' ? 1 : 0,
+      ld: lab === 'labiodental' ? 1 : 0,
+      jaw: P.jaw != null ? P.jaw : 1,
+      open: P.rest ? 1 : P.l === 'glotal' ? 1.3 : P.v ? 0 : 0.9
+    };
+  }
+  let raf = null;
+  function tween(to, ms) {
+    cancelAnimationFrame(raf);
+    const from = JSON.parse(JSON.stringify(cur));
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = ms ? Math.min(1, (now - t0) / ms) : 1;
+      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const L = (a, b) => a + (b - a) * e;
+      cur = {
+        tongue: from.tongue.map((p, i) => [L(p[0], to.tongue[i][0]), L(p[1], to.tongue[i][1])]),
+        vel: L(from.vel, to.vel), close: L(from.close, to.close), round: L(from.round, to.round),
+        jaw: L(from.jaw, to.jaw), ld: L(from.ld, to.ld), open: L(from.open, to.open)
+      };
+      render(cur);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  function setMarks(ph) {
+    const P = PH[ph] || PH['·'];
+    const pt = PLACE[P.l];
+    host.classList.toggle('fz-voiced', !!P.v && !P.rest);
+    host.classList.toggle('fz-trill', !!P.trill);
+    airO.setAttribute('opacity', P.rest ? 0 : (P.vel ? 0.25 : 0.9));
+    airN.setAttribute('opacity', P.rest ? 0 : (P.vel ? 0.9 : 0));
+    mark.innerHTML = '';
+    if (!pt || P.rest || P.m === 'vocal' || P.m.startsWith('aproximante')) { mark.setAttribute('opacity', 0); return; }
+    const [x, y] = pt;
+    let g = '';
+    if (P.m.startsWith('fricativa') || P.m === 'africada') {
+      const col = P.sib ? '#06B6D4' : '#10B981';
+      g = [0, 1, 2].map(i => `<path class="fz-fric" d="M${x - 14 - i * 6},${y - 6 + i * 6} l4,-3 l4,3 l4,-3" stroke="${col}" stroke-width="1.6" fill="none" style="animation-delay:${i * 0.12}s"/>`).join('');
+      g += `<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="${col}" stroke-width="2"/>`;
+    }
+    if (P.m === 'oclusiva' || P.m === 'nasal' || P.m === 'africada' || P.m.startsWith('vibrante') || P.m === 'lateral') {
+      const col = P.m === 'nasal' ? '#8B5CF6' : P.m === 'lateral' || P.m.startsWith('vibrante') ? '#A78BFA' : '#F43F5E';
+      g += `<circle class="fz-close" cx="${x}" cy="${y}" r="7" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="2"/>`;
+    }
+    mark.innerHTML = g; mark.setAttribute('opacity', 1);
+  }
+
+  const MANNER={oclusiva:'stop',fricativa:'fricative',africada:'affricate',nasal:'nasal',lateral:'lateral approximant','vibrante simple':'tap','vibrante múltiple':'trill',
+    aproximante:'approximant','aproximante (semivocal)':'glide','fricativa (aspiración)':'fricative'};
+  const PLACE_EN={bilabial:'bilabial',labiodental:'labiodental',dental:'dental',interdental:'interdental',alveolar:'alveolar',postalveolar:'postalveolar',
+    palatal:'palatal',velar:'velar',labiovelar:'labio-velar',glotal:'glottal'};
+  const NOTE={ɾ:'The tongue tip taps the alveolar ridge once — the Papiamentu/Spanish r.',ɹ:'English r: the tongue bunches up without touching; lips slightly rounded.',
+    d:'Here [d] often replaces “th” (the → [də]): th-stopping, typical of Caribbean English.',t:'Here [t] often replaces voiceless “th” (think → [tink]).',
+    ð:'The tongue tip shows between the teeth: standard English “th” in “the”.',θ:'Tongue between the teeth, no voice: “th” in “think”.',
+    ʃ:'Tongue behind the alveolar ridge, lips rounded: “sh” in dasheen.',dʒ:'A stop + fricative together, with voice: “j” in Jamaica.',
+    ə:'The schwa: a short, relaxed vowel in the middle of the mouth.',ɔ:'Rounded back vowel. In Jamaican English the vowel of “up” sounds like this.',
+    e:'A pure [e]: Caribbean speakers often say “made” as [med], without the glide [eɪ].',h:'No contact in the mouth: air rubs at the glottis.'};
+  function describe(ph) {
+    const P = PH[ph];
+    if (!P || P.rest) { info.innerHTML = '<p class="lab-hint">Click a symbol in the transcription to see how it is made.</p>'; return; }
+    const chip = (k, v) => `<span class="lab-chip"><span>${k}:</span> <b>${v}</b></span>`;
+    const name = P.m === 'vocal' ? `${P.l[0].toUpperCase()+P.l.slice(1)}${P.lab === 'redondeados' ? ' rounded' : ''} vowel` : `${P.v ? 'Voiced' : 'Voiceless'} ${PLACE_EN[P.l]||P.l} ${MANNER[P.m]||P.m}`;
+    info.innerHTML = `<div class="lab-ph"><span>[${ph}]</span><b>${name}</b></div>` +
+      chip('Vocal folds', P.v ? 'vibrate' : 'open') +
+      chip('Soft palate', P.vel ? 'lowered (air through the nose)' : 'raised (air through the mouth)') +
+      (P.lab ? chip('Lips', P.lab === 'labiodental' ? 'lower lip on upper teeth' : P.lab === 'redondeados' ? 'rounded' : P.lab === 'cerrados' ? 'closed' : 'almost closed') : '') +
+      (NOTE[ph] ? `<p class="lab-note">${NOTE[ph]}</p>` : '');
+  }
+
+  let shown = '·';
+  function show(ph, opts = {}) {
+    if (ph === shown && !opts.force) return;
+    shown = ph;
+    tween(target(ph), opts.ms != null ? opts.ms : 380);
+    setMarks(ph);
+    if (!opts.quiet) describe(ph);
+    else { const P = PH[ph]; if (P && !P.rest) describe(ph); }
+  }
+
+  /* ---------- Secuencias ---------- */
+  let seqTimer = null;
+  function stopSeq() { clearTimeout(seqTimer); seqTimer = null; }
+  function sequence(list, stepMs) {
+    stopSeq();
+    let i = 0;
+    const next = () => {
+      if (i >= list.length) { show('·', { ms: 300 }); return; }
+      show(list[i].p, { ms: Math.min(220, stepMs * 0.6), quiet: true });
+      if (window.Fonetica && Fonetica.highlightPhone) Fonetica.highlightPhone(list[i].wi, list[i].pi);
+      i++; seqTimer = setTimeout(next, stepMs);
+    };
+    next();
+  }
+
+  // Sigue la reproducción: reparte los sonidos de cada palabra dentro de su duración
+  function follow(t, track, words) {
+    if (!track || !words || t == null) return;
+    const w = track.words || null;
+    if (!w) return;
+    const wi = w.findIndex(x => t >= x.ini && t <= x.fin);
+    if (wi < 0) { show('·', { ms: 160, quiet: true }); return; }
+    const ph = words[wi] ? words[wi].ph : [];
+    if (!ph.length) return;
+    const k = Math.min(ph.length - 1, Math.floor((t - w[wi].ini) / Math.max(0.01, w[wi].fin - w[wi].ini) * ph.length));
+    show(ph[k].p, { ms: 90, quiet: true });
+    if (window.Fonetica && Fonetica.highlightPhone) Fonetica.highlightPhone(wi, k);
+  }
+
+  // Controles
+  const lb = document.getElementById('fonador-labels');
+  if (lb) lb.addEventListener('click', () => {
+    const on = labels.style.display !== 'none' ? false : true;
+    labels.style.display = on ? '' : 'none'; lb.setAttribute('aria-pressed', on);
+    lb.classList.toggle('bg-pizarra', on); lb.classList.toggle('text-white', on);
+  });
+  if (lb) { lb.classList.add('bg-pizarra', 'text-white'); }
+  const walk = document.getElementById('fonador-walk');
+  if (walk) walk.addEventListener('click', () => {
+    const words = window.Fonetica && Fonetica.currentPhones ? Fonetica.currentPhones() : [];
+    const list = []; words.forEach((w, wi) => w.ph.forEach((x, pi) => list.push({ p: x.p, wi, pi })));
+    if (list.length) sequence(list, 650);
+  });
+  const slow = document.getElementById('fonador-slow');
+  if (slow) slow.addEventListener('click', () => {
+    stopSeq();
+    if (window.entonacion && entonacion.playCurrent) entonacion.playCurrent(0.55);
+  });
+
+  render(cur); describe('·');
+  window.Fonador = { show, follow, sequence, stop: stopSeq, inventory: PH };
+})();
+
+/* Phonetics lab: play a phrase, follow the words, the IPA, the intonation line and the vocal tract. */
+(function(){
+const S = window.LAB_SAMPLES || [];
+const root = document.getElementById('lab');
+if (!root || !S.length) return;
+const chips = root.querySelector('.lab-chips'), wordsEl = root.querySelector('.lab-words'), whoEl = root.querySelector('.lab-who'),
+      notesEl = root.querySelector('.lab-notes'), cv = root.querySelector('.lab-pitch'), g = cv.getContext('2d');
+const audios = {}; S.forEach(s => { const a = new Audio(s.audio); a.preload = 'auto'; audios[s.id] = a; });
+let cur = S[0], raf = null, hiW = -1, hiP = -1;
+
+S.forEach((s, i) => {
+  const b = document.createElement('button');
+  const n = S.slice(0, i + 1).filter(x => x.place === s.place).length;
+  b.textContent = `${s.place} ${n}`; b.style.setProperty('--c', s.color);
+  b.onclick = (e) => { e.stopPropagation(); select(s); play(1); };
+  chips.appendChild(b); s._chip = b;
+});
+
+function select(s) {
+  stop(); cur = s; hiW = hiP = -1;
+  S.forEach(x => x._chip.classList.toggle('on', x === s));
+  whoEl.textContent = s.who; whoEl.style.color = s.color;
+  wordsEl.innerHTML = s.words.map((w, wi) => `<span class="lw" data-w="${wi}"><b>${w.w}</b><i>${w.ph.map((p, pi) => `<u data-w="${wi}" data-p="${pi}">${p}</u>`).join('')}</i></span>`).join('');
+  wordsEl.querySelectorAll('u').forEach(u => u.addEventListener('click', e => { e.stopPropagation(); window.Fonador && Fonador.show(u.textContent, { force: true }); mark(+u.dataset.w, +u.dataset.p); }));
+  wordsEl.querySelectorAll('.lw b').forEach((b, wi) => b.addEventListener('click', e => { e.stopPropagation(); playWord(wi); }));
+  notesEl.innerHTML = s.notes.map(n => `<li>${n}</li>`).join('');
+  draw(-1);
+  window.Fonador && Fonador.show('·', { force: true });
+}
+function mark(wi, pi) {
+  if (wi === hiW && pi === hiP) return; hiW = wi; hiP = pi;
+  wordsEl.querySelectorAll('.lw').forEach((el, i) => el.classList.toggle('now', i === wi));
+  wordsEl.querySelectorAll('u').forEach(u => u.classList.toggle('now', +u.dataset.w === wi && +u.dataset.p === pi));
+}
+function stop() {
+  Object.values(audios).forEach(a => { a.pause(); });
+  cancelAnimationFrame(raf); raf = null; root.classList.remove('playing');
+}
+function play(rate, from, to) {
+  stop();
+  window.stopMusic && stopMusic();
+  document.querySelectorAll('video').forEach(v => v.pause());
+  const a = audios[cur.id]; a.playbackRate = rate || 1; a.currentTime = from || 0; a.play().catch(() => {});
+  root.classList.add('playing');
+  const tick = () => {
+    const t = a.currentTime;
+    draw(t);
+    const wi = cur.words.findIndex(w => t >= w.ini && t <= w.fin);
+    if (wi >= 0) {
+      const w = cur.words[wi], k = Math.min(w.ph.length - 1, Math.floor((t - w.ini) / Math.max(0.01, w.fin - w.ini) * w.ph.length));
+      mark(wi, k); window.Fonador && Fonador.show(w.ph[k], { ms: 90, quiet: true });
+    } else if (window.Fonador) Fonador.show('·', { ms: 160, quiet: true });
+    if (a.paused || a.ended || (to != null && t >= to)) { a.pause(); root.classList.remove('playing'); draw(-1); window.Fonador && Fonador.show('·', { ms: 300, quiet: true }); return; }
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+function playWord(wi) { const w = cur.words[wi]; play(0.75, Math.max(0, w.ini - 0.03), w.fin + 0.03); }
+
+function draw(t) {
+  const W = cv.width, H = cv.height, s = cur, pad = 36, top = 24, bot = 46;
+  g.clearRect(0, 0, W, H);
+  const X = (sec) => pad + (W - pad * 2) * sec / s.dur, Y = (st) => top + (H - top - bot) * (1 - (st + 8) / 16);
+  g.strokeStyle = '#E6DCC8'; g.lineWidth = 1; g.font = '600 18px "Nunito Sans", Arial'; g.fillStyle = '#7A8A88';
+  [-6, 0, 6].forEach(v => { g.beginPath(); g.moveTo(pad, Y(v)); g.lineTo(W - pad, Y(v)); g.stroke(); });
+  g.fillText('high', 0, Y(6) + 6); g.fillText('low', 0, Y(-6) + 6);
+  let lastEnd = -1e9;
+  g.font = '700 17px "Nunito Sans", Arial';
+  s.words.forEach((w, wi) => {
+    g.fillStyle = wi === hiW && t >= 0 ? s.color : 'rgba(23,54,52,.08)';
+    g.fillRect(X(w.ini), H - bot + 6, Math.max(2, X(w.fin) - X(w.ini)), 6);
+    const label = w.w.replace(/[.,]/g, ''), cx = (X(w.ini) + X(w.fin)) / 2, tw = g.measureText(label).width;
+    if (cx - tw / 2 < lastEnd + 8 && wi !== hiW) return;
+    g.fillStyle = wi === hiW && t >= 0 ? s.color : '#3F5B59'; g.textAlign = 'center';
+    g.fillText(label, cx, H - 8); g.textAlign = 'start'; lastEnd = cx + tw / 2;
+  });
+  const seg = (upto, col, lw) => {
+    g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; let on = false; g.beginPath();
+    s.pitch.forEach((v, i) => { const sec = i * s.hop; if (upto != null && sec > upto) return;
+      if (v == null) { on = false; return; } if (!on) { g.moveTo(X(sec), Y(v)); on = true; } else g.lineTo(X(sec), Y(v)); });
+    g.stroke();
+  };
+  seg(null, t >= 0 ? 'rgba(23,54,52,.18)' : s.color, 7);
+  if (t >= 0) { seg(t, s.color, 8); g.strokeStyle = '#D9542B'; g.lineWidth = 3; g.beginPath(); g.moveTo(X(t), top - 6); g.lineTo(X(t), H - bot); g.stroke(); }
+}
+
+root.querySelector('.lab-play').onclick = (e) => { e.stopPropagation(); play(1); };
+root.querySelector('.lab-slow').onclick = (e) => { e.stopPropagation(); play(0.55); };
+root.addEventListener('click', e => e.stopPropagation());
+window.Fonetica = {
+  highlightPhone: (wi, pi) => mark(wi, pi),
+  currentPhones: () => cur.words.map(w => ({ ph: w.ph.map(p => ({ p })) }))
+};
+window.entonacion = { playCurrent: (r) => play(r) };
+window.labStop = stop;
+select(S[0]);
 })();
 
 
@@ -449,7 +936,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='n'||e.key==='N')document.body.classList.toggle('show-notes');
 });
 document.getElementById('viewport').addEventListener('click',e=>{
-  if(e.target.closest('video,a,button,.gal img,#ui'))return;
+  if(e.target.closest('video,a,button,.gal img,#ui,#lab .lab-grid'))return;
   next();
 });
 let tx=null;
@@ -469,7 +956,8 @@ function actx(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)()
 function whoosh(){if(!sfx)return;const c=actx(),d=.35,b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,c.currentTime);f.frequency.exponentialRampToValueAtTime(2400,c.currentTime+d);const g=c.createGain();g.gain.value=.18;s.connect(f).connect(g).connect(c.destination);s.start();}
 function pop(){if(!sfx)return;const c=actx(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(880,c.currentTime);o.frequency.exponentialRampToValueAtTime(330,c.currentTime+.15);g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.2);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.22);}
 const _show=show,_next=next;
-show=function(i,dir){const ch=i!==cur;_show(i,dir);if(ch&&ac){if(stingOn)sting();else whoosh();}if(ch&&window.sectionFx){if(dir>0)sectionFx(slides[cur].id);else stopSectionFx();}};
+window.stopMusic=()=>{try{fadeOut(playing);}catch(e){}};
+show=function(i,dir){const ch=i!==cur;if(ch&&window.labStop)labStop();_show(i,dir);if(ch&&ac){if(stingOn)sting();else whoosh();}if(ch&&window.sectionFx){if(dir>0)sectionFx(slides[cur].id);else stopSectionFx();}};
 next=function(){const h=frags(cur).find(f=>!f.classList.contains('visible'));if(h){h.classList.add('visible');pop();return;}if(cur<slides.length-1)show(cur+1,1);};
 document.getElementById('bNext').onclick=next;
 const STINGS=['dushi-bida','dal-bo-body','ritmo-real','nanana'].map(n=>{const a=new Audio('assets/music/'+n+'.mp3');a.preload='auto';a.volume=.55;return a;});
