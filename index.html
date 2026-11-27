@@ -185,11 +185,11 @@ video.tall{width:256px;height:455px;} video.wide{width:600px;height:338px;}
 .fm-slide{position:absolute;inset:0;display:flex;gap:28px;align-items:center;opacity:0;transform:translateX(40px) scale(.97);transition:opacity .6s, transform .6s;pointer-events:none;}
 .fm-slide.on{opacity:1;transform:none;pointer-events:auto;}
 .fm-photo{position:relative;flex:none;width:280px;height:370px;border-radius:18px;}
-.fm-photo img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;display:block;border:4px solid #FBF6EC;}
+.fm-photo img,.fm-photo video{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;display:block;border:4px solid #FBF6EC;}
 .fm-txt b{display:block;font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:40px;color:#F5C518;line-height:1.05;}
 .fm-pl{display:inline-block;margin:10px 0 12px;padding:4px 14px;border-radius:999px;background:#D9542B;color:#FFF8EE;font-weight:800;font-size:20px;}
 .fm-txt p{color:#E8F1EF;font-size:24px;}
-.crush img{border:8px solid transparent;background:linear-gradient(#0B4F4C,#0B4F4C) padding-box,linear-gradient(135deg,#FFF3B0,#F5C518,#B8860B,#FFE27A,#C9971C) border-box;box-shadow:0 0 0 3px #FFE27A,0 0 36px rgba(245,197,24,.75);animation:goldGlow 2.4s ease-in-out infinite;}
+.crush img,.crush video{border:8px solid transparent;background:linear-gradient(#0B4F4C,#0B4F4C) padding-box,linear-gradient(135deg,#FFF3B0,#F5C518,#B8860B,#FFE27A,#C9971C) border-box;box-shadow:0 0 0 3px #FFE27A,0 0 36px rgba(245,197,24,.75);animation:goldGlow 2.4s ease-in-out infinite;}
 @keyframes goldGlow{50%{box-shadow:0 0 0 3px #FFE27A,0 0 60px rgba(255,214,90,1);}}
 .fm-badge{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;background:linear-gradient(135deg,#FFE27A,#F5C518 50%,#C9971C);color:#5A3A00;font-weight:800;font-size:24px;padding:8px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.3);animation:badgePop 1.6s ease-in-out infinite;}
 @keyframes badgePop{50%{transform:translateX(-50%) rotate(3deg) scale(1.08);}}
@@ -305,7 +305,7 @@ video.tall{width:256px;height:455px;} video.wide{width:600px;height:338px;}
 <div class="famous r2">
 <h3>Famous speakers</h3>
 <div class="fm-stage">
-<div class="fm-slide on"><div class="fm-photo crush"><img src="assets/famous/rihanna.jpg" alt="Rihanna"><span class="fm-badge">My crush 😍</span><i class="h h1">💛</i><i class="h h2">❤️</i><i class="h h3">💖</i><i class="h h4">💛</i><i class="h h5">❤️</i><i class="h h6">💕</i></div><div class="fm-txt"><b>Rihanna</b><span class="fm-pl">Barbados</span><p>Singer and businesswoman. In interviews you can hear her Bajan accent.</p></div></div>
+<div class="fm-slide on"><div class="fm-photo crush"><video class="gifvid" src="assets/famous/rihanna.mp4" poster="assets/famous/rihanna-poster.jpg" autoplay muted loop playsinline aria-label="Rihanna"></video><span class="fm-badge">My crush 😍</span><i class="h h1">💛</i><i class="h h2">❤️</i><i class="h h3">💖</i><i class="h h4">💛</i><i class="h h5">❤️</i><i class="h h6">💕</i></div><div class="fm-txt"><b>Rihanna</b><span class="fm-pl">Barbados</span><p>Singer and businesswoman. In interviews you can hear her Bajan accent.</p></div></div>
 <div class="fm-slide"><div class="fm-photo legend"><img src="assets/famous/bolt.jpg" alt="Usain Bolt"><span class="fm-badge">Legend 🏅</span><i class="h h1">🥇</i><i class="h h2">🥇</i><i class="h h3">🏅</i><i class="h h4">🥇</i><i class="h h5">⚡</i><i class="h h6">🥇</i></div><div class="fm-txt"><b>Usain Bolt</b><span class="fm-pl">Jamaica</span><p>The fastest man in history. He often speaks Jamaican Patois.</p></div></div>
 <div class="fm-slide"><div class="fm-photo diva"><img src="assets/famous/minaj.jpg" alt="Nicki Minaj"><span class="fm-badge">Diva 👑</span><i class="h h1">✨</i><i class="h h2">👑</i><i class="h h3">💖</i><i class="h h4">✨</i><i class="h h5">💜</i><i class="h h6">💎</i></div><div class="fm-txt"><b>Nicki Minaj</b><span class="fm-pl">Born in Trinidad</span><p>Rapper born in Port of Spain. She sometimes switches into a Trini accent.</p></div></div>
 <div class="fm-slide"><div class="fm-photo master"><img src="assets/famous/walcott.jpg" alt="Derek Walcott"><span class="fm-badge">Master ✒️</span><i class="h h1">📜</i><i class="h h2">🏆</i><i class="h h3">🌿</i><i class="h h4">📚</i><i class="h h5">🌿</i><i class="h h6">✒️</i></div><div class="fm-txt"><b>Derek Walcott</b><span class="fm-pl">St Lucia</span><p>Poet and playwright. Nobel Prize in Literature, 1992.</p></div></div>
@@ -889,7 +889,7 @@ function stop() {
 function play(rate, from, to) {
   stop();
   window.stopMusic && stopMusic();
-  document.querySelectorAll('video').forEach(v => v.pause());
+  document.querySelectorAll('video:not(.gifvid)').forEach(v => v.pause());
   const a = audios[cur.id]; a.playbackRate = rate || 1; a.currentTime = from || 0; a.play().catch(() => {});
   root.classList.add('playing');
   const tick = () => {
@@ -954,7 +954,7 @@ function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.tr
 addEventListener('resize',fit);fit();
 function frags(i){return [...slides[i].querySelectorAll('.fragment')];}
 var show=function(i,dir){
-  slides.forEach(v=>v.querySelectorAll('video').forEach(x=>x.pause()));
+  slides.forEach(v=>v.querySelectorAll('video:not(.gifvid)').forEach(x=>x.pause()));
   slides[cur].classList.remove('active','back');
   cur=Math.max(0,Math.min(slides.length-1,i));
   const s=slides[cur];
@@ -964,6 +964,7 @@ var show=function(i,dir){
   document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
   document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
   history.replaceState(null,'','#'+(cur+1));
+  s.querySelectorAll('video.gifvid').forEach(g=>g.play().catch(()=>{}));
 }
 var next=function(){const h=frags(cur).find(f=>!f.classList.contains('visible'));if(h){h.classList.add('visible');return;}if(cur<slides.length-1)show(cur+1,1);}
 function prev(){const v=frags(cur).filter(f=>f.classList.contains('visible'));if(v.length){v[v.length-1].classList.remove('visible');return;}if(cur>0)show(cur-1,-1);}
@@ -1008,7 +1009,7 @@ function sting(){if(!stingOn)return;fadeOut(playing);const a=STINGS[si++%STINGS.
 function toggleMusic(){stingOn=!stingOn;if(!stingOn)fadeOut(playing);bM.textContent=stingOn?'♪ Music on':'♪ Music off';}
 bM.onclick=toggleMusic;
 document.getElementById('bSfx').onclick=()=>{sfx=!sfx;document.getElementById('bSfx').textContent=sfx?'FX on':'FX off';};
-document.querySelectorAll('video').forEach(v=>{v.addEventListener('play',()=>{document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause();});fadeOut(playing);});});
+document.querySelectorAll('video:not(.gifvid)').forEach(v=>{v.addEventListener('play',()=>{document.querySelectorAll('video:not(.gifvid)').forEach(o=>{if(o!==v)o.pause();});fadeOut(playing);});});
 addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M')toggleMusic();});
 addEventListener('pointerdown',()=>actx(),{once:true});
 const px=document.querySelector('#cover .parallax');
