@@ -351,7 +351,7 @@ function frame(now){
 }
 window.flockTransition=function(peak,done){
   if(running)return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){peak&&peak();done&&done();return;}
+  
   size();cv.style.display='block';parts=[];spark=[];switched=false;onPeak=peak;onDone=done;running=true;frame.last=0;
   t0=performance.now();requestAnimationFrame(frame);
 };
@@ -410,7 +410,7 @@ const FX={
    draw(s,t){const f=t>1.5?Math.max(0,1-(t-1.5)/.5):1;for(const p of s.p){p.y+=p.v/60;const a=f*(.5+.5*Math.sin(t*12+p.tw));g.fillStyle=`rgba(255,226,122,${a})`;g.beginPath();g.moveTo(p.x,p.y-p.s*3);g.lineTo(p.x+p.s,p.y);g.lineTo(p.x,p.y+p.s*3);g.lineTo(p.x-p.s,p.y);g.fill();}}},
 };
 window.sectionFx=function(id){
-  const fx=FX[id];if(!fx||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const fx=FX[id];if(!fx)return;
   size();const st=fx.init();const t0=performance.now();cv.style.display='block';const me={};run=me;
   (function loop(now){if(run!==me)return;const t=(now-t0)/1000;g.clearRect(0,0,W,H);fx.draw(st,t);
     if(t<fx.dur)requestAnimationFrame(loop);else{g.clearRect(0,0,W,H);cv.style.display='none';run=null;}})(t0);
