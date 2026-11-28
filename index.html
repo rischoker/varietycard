@@ -186,7 +186,7 @@ video.tall{width:256px;height:455px;} video.wide{width:600px;height:338px;}
 .fm-slide.on{opacity:1;transform:none;pointer-events:auto;}
 .fm-photo{position:relative;flex:none;width:280px;height:370px;border-radius:18px;}
 .fm-photo img,.fm-photo video{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;display:block;border:4px solid #FBF6EC;}
-.fm-txt b{display:block;font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:40px;color:#F5C518;line-height:1.05;}
+.fm-txt>b{display:block;font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:40px;color:#F5C518;line-height:1.05;}
 .fm-pl{display:inline-block;margin:10px 0 12px;padding:4px 14px;border-radius:999px;background:#D9542B;color:#FFF8EE;font-weight:800;font-size:20px;}
 .fm-txt p{color:#E8F1EF;font-size:24px;}
 .crush img,.crush video{border:8px solid transparent;background:linear-gradient(#0B4F4C,#0B4F4C) padding-box,linear-gradient(135deg,#FFF3B0,#F5C518,#B8860B,#FFE27A,#C9971C) border-box;box-shadow:0 0 0 3px #FFE27A,0 0 36px rgba(245,197,24,.75);animation:goldGlow 2.4s ease-in-out infinite;}
@@ -211,6 +211,29 @@ video.tall{width:256px;height:455px;} video.wide{width:600px;height:338px;}
 .fm-dots{display:flex;gap:8px;}
 .fm-dots i{width:12px;height:12px;border-radius:50%;background:rgba(251,246,236,.35);cursor:pointer;}
 .fm-dots i.on{background:#F5C518;}
+
+.fm-txt{flex:1;display:flex;flex-direction:column;height:370px;min-width:0;}
+.fm-chat{flex:1;display:flex;flex-direction:column;background:rgba(0,0,0,.22);border-radius:14px;padding:8px 10px;margin-top:4px;min-height:0;}
+.fc-head{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;}
+.fc-live{color:#fff;background:#E11D48;border-radius:6px;padding:1px 7px;font-size:13px;animation:livePulse 1.2s ease-in-out infinite;}
+@keyframes livePulse{50%{opacity:.55;}}
+.fc-t{color:#BFD8D5;flex:1;}
+.fc-tr{border:2px solid #F5C518;background:transparent;color:#F5C518;border-radius:8px;font:800 13px 'Nunito Sans',Arial,sans-serif;padding:1px 8px;cursor:pointer;}
+.fc-tr.on{background:#F5C518;color:#0B4F4C;}
+.fc-list{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;margin-top:6px;}
+.fc-msg{display:flex;gap:8px;align-items:flex-start;animation:msgIn .45s cubic-bezier(.2,.8,.2,1.2) both;}
+@keyframes msgIn{from{opacity:0;transform:translateY(18px) scale(.95);}}
+.fc-av{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:#fff;}
+.fm-txt .fc-msg b{display:block;font-family:'Nunito Sans',Arial,sans-serif;font-size:13px;line-height:1.2;color:#F5C518;font-weight:800;}
+.fc-msg b em{font-style:normal;color:#9FC7C2;font-weight:600;margin-left:4px;}
+.fm-txt .fc-msg p{font-size:17px;line-height:1.25;color:#FBF6EC;margin:0;}
+.fm-txt .fc-msg p.fc-en{display:none;color:#FFE27A;font-size:14px;font-style:italic;}
+.show-en .fm-txt .fc-msg p.fc-en{display:block;}
+.fm-txt .fc-msg.pin p{color:#E8F1EF;font-size:15px;}
+.fc-foot{font-size:11px;color:#7FA9A4;text-align:right;margin-top:4px;}
+.fm-pl{margin:6px 0 4px !important;}
+.fm-txt>b{font-size:36px !important;}
+.fm-pl{align-self:flex-start;}
 #help{position:fixed;left:20px;bottom:16px;z-index:20;color:#BFD8D5;font:14px 'Nunito Sans',Arial,sans-serif;opacity:.6;}
 
 </style>
@@ -305,10 +328,10 @@ video.tall{width:256px;height:455px;} video.wide{width:600px;height:338px;}
 <div class="famous r2">
 <h3>Famous speakers</h3>
 <div class="fm-stage">
-<div class="fm-slide on"><div class="fm-photo crush"><video class="gifvid" src="assets/famous/rihanna.mp4" poster="assets/famous/rihanna-poster.jpg" autoplay muted loop playsinline aria-label="Rihanna"></video><span class="fm-badge">My crush 😍</span><i class="h h1">💛</i><i class="h h2">❤️</i><i class="h h3">💖</i><i class="h h4">💛</i><i class="h h5">❤️</i><i class="h h6">💕</i></div><div class="fm-txt"><b>Rihanna</b><span class="fm-pl">Barbados</span><p>Singer and businesswoman. In interviews you can hear her Bajan accent.</p></div></div>
-<div class="fm-slide"><div class="fm-photo legend"><img src="assets/famous/bolt.jpg" alt="Usain Bolt"><span class="fm-badge">Legend 🏅</span><i class="h h1">🥇</i><i class="h h2">🥇</i><i class="h h3">🏅</i><i class="h h4">🥇</i><i class="h h5">⚡</i><i class="h h6">🥇</i></div><div class="fm-txt"><b>Usain Bolt</b><span class="fm-pl">Jamaica</span><p>The fastest man in history. He often speaks Jamaican Patois.</p></div></div>
-<div class="fm-slide"><div class="fm-photo diva"><img src="assets/famous/minaj.jpg" alt="Nicki Minaj"><span class="fm-badge">Diva 👑</span><i class="h h1">✨</i><i class="h h2">👑</i><i class="h h3">💖</i><i class="h h4">✨</i><i class="h h5">💜</i><i class="h h6">💎</i></div><div class="fm-txt"><b>Nicki Minaj</b><span class="fm-pl">Born in Trinidad</span><p>Rapper born in Port of Spain. She sometimes switches into a Trini accent.</p></div></div>
-<div class="fm-slide"><div class="fm-photo master"><img src="assets/famous/walcott.jpg" alt="Derek Walcott"><span class="fm-badge">Master ✒️</span><i class="h h1">📜</i><i class="h h2">🏆</i><i class="h h3">🌿</i><i class="h h4">📚</i><i class="h h5">🌿</i><i class="h h6">✒️</i></div><div class="fm-txt"><b>Derek Walcott</b><span class="fm-pl">St Lucia</span><p>Poet and playwright. Nobel Prize in Literature, 1992.</p></div></div>
+<div class="fm-slide on"><div class="fm-photo crush"><video class="gifvid" src="assets/famous/rihanna.mp4" poster="assets/famous/rihanna-poster.jpg" autoplay muted loop playsinline aria-label="Rihanna"></video><span class="fm-badge">My crush 😍</span><i class="h h1">💛</i><i class="h h2">❤️</i><i class="h h3">💖</i><i class="h h4">💛</i><i class="h h5">❤️</i><i class="h h6">💕</i></div><div class="fm-txt"><b>Rihanna</b><span class="fm-pl">Barbados</span><div class="fm-chat" data-pin="Singer and businesswoman. In interviews you can hear her Bajan accent."><div class="fc-head"><span class="fc-live">● LIVE</span><span class="fc-t">Locals react</span><button class="fc-tr" title="Show standard English">EN</button></div><div class="fc-list"></div><div class="fc-foot">Imagined comments for class</div></div></div></div>
+<div class="fm-slide"><div class="fm-photo legend"><img src="assets/famous/bolt.jpg" alt="Usain Bolt"><span class="fm-badge">Legend 🏅</span><i class="h h1">🥇</i><i class="h h2">🥇</i><i class="h h3">🏅</i><i class="h h4">🥇</i><i class="h h5">⚡</i><i class="h h6">🥇</i></div><div class="fm-txt"><b>Usain Bolt</b><span class="fm-pl">Jamaica</span><div class="fm-chat" data-pin="The fastest man in history. He often speaks Jamaican Patois."><div class="fc-head"><span class="fc-live">● LIVE</span><span class="fc-t">Locals react</span><button class="fc-tr" title="Show standard English">EN</button></div><div class="fc-list"></div><div class="fc-foot">Imagined comments for class</div></div></div></div>
+<div class="fm-slide"><div class="fm-photo diva"><img src="assets/famous/minaj.jpg" alt="Nicki Minaj"><span class="fm-badge">Diva 👑</span><i class="h h1">✨</i><i class="h h2">👑</i><i class="h h3">💖</i><i class="h h4">✨</i><i class="h h5">💜</i><i class="h h6">💎</i></div><div class="fm-txt"><b>Nicki Minaj</b><span class="fm-pl">Born in Trinidad</span><div class="fm-chat" data-pin="Rapper born in Port of Spain. She sometimes switches into a Trini accent."><div class="fc-head"><span class="fc-live">● LIVE</span><span class="fc-t">Locals react</span><button class="fc-tr" title="Show standard English">EN</button></div><div class="fc-list"></div><div class="fc-foot">Imagined comments for class</div></div></div></div>
+<div class="fm-slide"><div class="fm-photo master"><img src="assets/famous/walcott.jpg" alt="Derek Walcott"><span class="fm-badge">Master ✒️</span><i class="h h1">📜</i><i class="h h2">🏆</i><i class="h h3">🌿</i><i class="h h4">📚</i><i class="h h5">🌿</i><i class="h h6">✒️</i></div><div class="fm-txt"><b>Derek Walcott</b><span class="fm-pl">St Lucia</span><div class="fm-chat" data-pin="Poet and playwright. Nobel Prize in Literature, 1992."><div class="fc-head"><span class="fc-live">● LIVE</span><span class="fc-t">Locals react</span><button class="fc-tr" title="Show standard English">EN</button></div><div class="fc-list"></div><div class="fc-foot">Imagined comments for class</div></div></div></div>
 </div>
 <div class="fm-nav"><button class="fm-prev" aria-label="Previous">←</button><span class="fm-dots"></span><button class="fm-next" aria-label="Next">→</button></div>
 </div>
@@ -965,6 +988,7 @@ var show=function(i,dir){
   document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
   history.replaceState(null,'','#'+(cur+1));
   s.querySelectorAll('video.gifvid').forEach(g=>g.play().catch(()=>{}));
+  if(s.id==='examples'&&window.famousChatRestart)famousChatRestart();
 }
 var next=function(){const h=frags(cur).find(f=>!f.classList.contains('visible'));if(h){h.classList.add('visible');return;}if(cur<slides.length-1)show(cur+1,1);}
 function prev(){const v=frags(cur).filter(f=>f.classList.contains('visible'));if(v.length){v[v.length-1].classList.remove('visible');return;}if(cur>0)show(cur-1,-1);}
@@ -1033,8 +1057,74 @@ function go(k){i=(k+sl.length)%sl.length;sl.forEach((s,j)=>s.classList.toggle('o
 function restart(){}
 root.querySelector('.fm-prev').onclick=e=>{e.stopPropagation();go(i-1);};root.querySelector('.fm-next').onclick=e=>{e.stopPropagation();go(i+1);};
 root.addEventListener('click',e=>e.stopPropagation());go(0);})();
+window.chatPing=function(){if(!sfx||!ac)return;const c=ac,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(1250,c.currentTime);o.frequency.exponentialRampToValueAtTime(1650,c.currentTime+.06);g.gain.setValueAtTime(.05,c.currentTime);g.gain.exponentialRampToValueAtTime(.0005,c.currentTime+.12);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.13);};
 const start=parseInt(location.hash.slice(1))||1;
 show(start-1,1);
+
+/* "Locals react" live chat beside each famous speaker. Comments are invented for class, written in each island's variety. */
+(function(){
+const AV = {bajan_gyal:'#E85D9B', yaad_man:'#009B3A', trini_lime:'#D9542B', dushi_korsou:'#0E7C74', bimshire_boy:'#F5C518', castries_reader:'#7C3AED',
+  montego_massive:'#FED100', port_of_spain_gyal:'#C026D3', soca_vibes:'#F97316', trelawny_youth:'#16A34A', lit_teacher_tt:'#B8860B', fenty_fan:'#DB2777'};
+const FROM = {bajan_gyal:'Barbados', bimshire_boy:'Barbados', yaad_man:'Jamaica', montego_massive:'Jamaica', trelawny_youth:'Jamaica', trini_lime:'Trinidad',
+  port_of_spain_gyal:'Trinidad', soca_vibes:'Trinidad', lit_teacher_tt:'Trinidad', dushi_korsou:'Curaçao', castries_reader:'St Lucia', fenty_fan:'Barbados'};
+const CHAT = [
+ [ ['bajan_gyal','Wuh, she looking good fuh real! 😍🔥','She looks really good!'],
+   ['yaad_man','Big up Riri, di queen! 👑','Respect to Riri, the queen!'],
+   ['dushi_korsou','Dushi! Mi ta stima bo, Rihanna 💕','(Papiamentu) Sweet! I love you, Rihanna.'],
+   ['trini_lime','She is we Caribbean pride, oui! 💛','She is our Caribbean pride!'],
+   ['bimshire_boy','Bajan to de bone! 🙌🏾','Bajan to the bone!'],
+   ['fenty_fan','Who else playing Umbrella pon repeat? ☔🎶','Who else is playing “Umbrella” on repeat?'] ],
+ [ ['yaad_man','Bolt a di fastest ting pon earth! ⚡⚡','Bolt is the fastest thing on earth!'],
+   ['montego_massive','Wi proud a yuh, Usain! 🥇','We are proud of you, Usain!'],
+   ['bajan_gyal','9.58 seconds… wuh! 😱','9.58 seconds… wow!'],
+   ['trelawny_youth','Him come from Trelawny same way! 🙌🏾','He comes from Trelawny too!'],
+   ['trini_lime','Lightning Bolt, yuh real bad! 💨','Lightning Bolt, you are really great!'],
+   ['dushi_korsou','Bon trabou, kampion! 🏅','(Papiamentu) Good job, champion!'] ],
+ [ ['trini_lime','Trini to de bone! 🔥','Trinidadian to the bone!'],
+   ['port_of_spain_gyal','Nicki rep we island proper! 💖👑','Nicki represents our island well!'],
+   ['yaad_man','Di Barbz dem a scream! 🎤','Her fans (the Barbz) are screaming!'],
+   ['soca_vibes','Come play mas wid we, Nicki! 🎭🎉','Come and join the Carnival parade with us, Nicki!'],
+   ['bajan_gyal','She real bold, I love she! ✨','She is really bold, I love her!'],
+   ['dushi_korsou','Diva total! 💎','(Papiamentu) A total diva!'] ],
+ [ ['castries_reader','Omeros is we Caribbean epic 📜','Omeros is our Caribbean epic poem.'],
+   ['lit_teacher_tt','Two Nobel winners from one small island! 🏆','St Lucia has two Nobel Prize winners!'],
+   ['yaad_man','Respect to di Master, him words deep 🙏🏾','Respect to the Master, his words are deep.'],
+   ['trini_lime','He start de Trinidad Theatre Workshop too 🎭','He also founded the Trinidad Theatre Workshop.'],
+   ['bajan_gyal','We read “A Far Cry from Africa” in school 📚','We read his poem “A Far Cry from Africa” at school.'],
+   ['dushi_korsou','Poeta grandi! ✒️','(Papiamentu) A great poet!'] ],
+];
+const root = document.querySelector('.famous'); if (!root) return;
+const slides = [...root.querySelectorAll('.fm-slide')];
+let showEN = false, idx = -1, n = 0, timer = null;
+function bubble(list, [who, txt, en], pinned) {
+  const d = document.createElement('div'); d.className = 'fc-msg' + (pinned ? ' pin' : '');
+  d.innerHTML = pinned ? `<i class="fc-av" style="background:#F5C518">📌</i><div><b>Pinned</b><p>${txt}</p></div>`
+    : `<i class="fc-av" style="background:${AV[who]}">${who[0].toUpperCase()}</i><div><b>@${who} <em>${FROM[who]}</em></b><p>${txt}</p><p class="fc-en">${en}</p></div>`;
+  list.appendChild(d);
+  while (list.children.length > 5) list.removeChild(list.firstChild);
+  return d;
+}
+function start(k) {
+  idx = k; n = 0; clearInterval(timer);
+  const s = slides[k], chat = s.querySelector('.fm-chat'), list = chat.querySelector('.fc-list');
+  list.innerHTML = ''; bubble(list, ['', chat.dataset.pin, ''], true);
+  timer = setInterval(() => {
+    if (!document.getElementById('examples').classList.contains('active')) return;
+    const msgs = CHAT[idx]; if (n >= msgs.length) { clearInterval(timer); return; }
+    bubble(list, msgs[n++]);
+    if (window.chatPing) chatPing();
+  }, 1400);
+}
+root.querySelectorAll('.fc-tr').forEach(b => b.addEventListener('click', e => {
+  e.stopPropagation(); showEN = !showEN; root.classList.toggle('show-en', showEN);
+  root.querySelectorAll('.fc-tr').forEach(x => x.classList.toggle('on', showEN));
+}));
+// follow the carousel
+const obs = new MutationObserver(() => { const k = slides.findIndex(s => s.classList.contains('on')); if (k !== idx) start(k); });
+slides.forEach(s => obs.observe(s, { attributes: true, attributeFilter: ['class'] }));
+window.famousChatRestart = () => start(Math.max(0, slides.findIndex(s => s.classList.contains('on'))));
+start(0);
+})();
 
 </script>
 </body>
